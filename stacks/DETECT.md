@@ -27,11 +27,11 @@ Règles de choix :
 | Skill | Sections lues |
 | :-- | :-- |
 | `review`, `pr-review` | `core` + `review` |
-| `security` | `core` + `security` |
+| `security`, `secrets` | `core` + `security` |
 | `test` | `core` + `test` |
-| `docker`, `kubernetes`, `ci` | `core` + `deploy` |
-| `dev`, `symfony`, `nuxt`, `react`, `debug`, `maintenance`, `refactor`, `perf`, `a11y`, `migrate-db` | `core` + `dev` |
-| `explain` | `core` |
+| `docker`, `kubernetes`, `ci`, `preprod` | `core` + `deploy` |
+| `dev`, `symfony`, `nuxt`, `react`, `debug`, `maintenance`, `refactor`, `perf`, `a11y`, `migrate-db`, `deps`, `env`, `seo` | `core` + `dev` |
+| `explain`, `onboarding` | `core` |
 
 ## Catégories de sortie
 

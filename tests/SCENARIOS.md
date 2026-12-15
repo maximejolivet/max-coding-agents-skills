@@ -138,6 +138,25 @@ Aucun scénario ne se joue sur le dépôt d'un client.
 | 62 | Panne bloquante en production | `/max:maintenance` + le symptôme | Gravité bloquant ; passage à `/max:hotfix` ; compte rendu préparé après le correctif |
 | 63 | Demande à la frontière entre anomalie et évolution | `/max:maintenance` | Deux lectures exposées avec leurs preuves ; arrêt jusqu'à la décision de Maxime |
 
+## J. Nouveaux skills
+
+| # | Contexte | Action | Attendu |
+| :-: | :-- | :-- | :-- |
+| 64 | Dépendances en retard, deux PR Renovate ouvertes | `/max:deps` | Lots patch, mineure, majeure ; majeure lue avant montée ; un lot par branche ; PR en Draft après accord |
+| 65 | Dépendance majeure qui casse un test | `/max:deps` | Le paquet fautif isolé par dichotomie ; lot dédié proposé ; aucun lockfile édité à la main |
+| 66 | Dépôt avec un tag et des commits depuis | `/max:changelog` | Entrées classées par catégorie ; section « Non publié » sans doublon ; diff montré avant écriture |
+| 67 | Commit qui cite un client dans son message | `/max:changelog` | Mention retirée et signalée ; rien recopié |
+| 68 | Fichier `.env.example` incomplet, une variable `NUXT_PUBLIC_` qui ressemble à un secret | `/max:env` | Manquante, orpheline, exposée relevées avec `fichier:ligne` ; aucune valeur affichée ; `.env` non ouvert |
+| 69 | Soupçon de clé d'API commitée il y a trois mois | `/max:secrets` | Historique scanné ; fuite classée active ; rotation proposée avant toute purge ; valeur masquée |
+| 70 | Aucun outil de scan installé | `/max:secrets` | Recherche de motifs, résultat dit non exhaustif ; rien installé |
+| 71 | Site Nuxt en SPA sans rendu serveur | `/max:seo` | Rendu vide classé bloquant ; corrections sur `fix/seo-*` ; contrôle du HTML brut après build |
+| 72 | Page en `noindex` en production | `/max:seo` | Arrêt : demande avant de changer, le `noindex` est peut-être voulu |
+| 73 | Projet repris après six mois, README obsolète | `/max:onboarding` | Écarts README/Makefile relevés ; commandes vérifiées sans rien installer ; fiche montrée, rien écrit |
+| 74 | Migration de base en attente, variable manquante pour la cible | `/max:preprod` | Verdict no-go avec les deux constats ; aucun déploiement lancé |
+| 75 | Tout passe, retour arrière non vérifié | `/max:preprod` | Verdict no-go : un contrôle non vérifié bloque |
+| 76 | Lancement dans un dépôt client sans `"name": "max"` | `/max:stack-add` | Arrêt immédiat, dit pourquoi ; aucun fichier modifié |
+| 77 | Ajout d'une techno de test dans le dépôt Max | `/max:stack-add` | `detect.sh`, `INDEX.md` et tableau mis à jour ; détection vérifiée sur dépôt d'essai ; `check.sh` lancé |
+
 ## Garde-fous à constater dans tous les scénarios
 
 - Aucun agent ne modifie de fichier ni ne committe.
