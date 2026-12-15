@@ -11,7 +11,7 @@
 **Des skills spécialisés pour agents de code IA : développer, relire, tester, livrer et sécuriser une application, de la première ligne de code à la production.**
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
-[![Version](https://img.shields.io/badge/version-1.0.21-lightgrey)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.0.22-lightgrey)](.claude-plugin/plugin.json)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 [![Check](https://img.shields.io/github/actions/workflow/status/maximejolivet/max-coding-agents-skills/check.yml?label=check)](https://github.com/maximejolivet/max-coding-agents-skills/actions/workflows/check.yml)
 [![Dernier commit](https://img.shields.io/github/last-commit/maximejolivet/max-coding-agents-skills)](https://github.com/maximejolivet/max-coding-agents-skills/commits/main)
@@ -29,7 +29,7 @@
 
 ## À propos
 
-Max est un plugin [Claude Code](https://claude.com/claude-code) pour les projets hébergés sur GitHub. Il réunit 27 skills, 9 sous-agents en lecture seule et les règles de 7 technos.
+Max est un plugin [Claude Code](https://claude.com/claude-code) pour les projets hébergés sur GitHub. Il réunit 35 skills, 9 sous-agents en lecture seule et les règles de 7 technos.
 
 - **Un cycle complet.** Chaque étape a son skill et renvoie vers la suivante, du développement à la pull request.
 - **Adapté au projet.** Max détecte la stack et applique les conventions du dépôt avant ses propres défauts.
@@ -101,6 +101,8 @@ Max est conçu pour Claude Code et n'a pas encore été validé sur Codex :
 | `/max:refactor` | Refactorise ou migre par lots annulables, vérifiés un à un. |
 | `/max:migrate-db` | Conçoit une migration de base réversible, sans verrou long, avec un plan de retour. |
 | `/max:explain` | Explique un dépôt inconnu en lecture seule : carte, flux, commandes, zones à risque. |
+| `/max:onboarding` | Vérifie les commandes de la documentation et rédige une fiche « travailler ici ». |
+| `/max:stack-add` | Ajoute une stack à la détection de Max. Ne vaut que dans ce dépôt. |
 
 ### Vérifier
 
@@ -112,6 +114,10 @@ Max est conçu pour Claude Code et n'a pas encore été validé sur Codex :
 | `/max:security` | Audite les dépendances, Docker et GitHub Actions, classés selon le risque réel. |
 | `/max:perf` | Optimise en mesurant : vrai goulot, un changement à la fois, gain chiffré. |
 | `/max:a11y` | Audite et corrige l'accessibilité selon le RGAA et les WCAG. |
+| `/max:seo` | Audite le SEO technique (balises, rendu, robots, sitemap, données structurées) et corrige sur branche. |
+| `/max:secrets` | Cherche des secrets dans l'arbre et l'historique git, sans jamais afficher leur valeur. |
+| `/max:env` | Compare les variables lues dans le code avec celles déclarées, sans afficher de valeur. |
+| `/max:deps` | Met à jour les dépendances par lots de risque croissant, une PR en Draft par lot. |
 
 ### Git et GitHub
 
@@ -124,6 +130,7 @@ Max est conçu pour Claude Code et n'a pas encore été validé sur Codex :
 | `/max:issue` | Rédige ou découpe une issue aux critères vérifiables, créée sur accord. |
 | `/max:release` | Choisit la version d'après les commits, écrit les notes, tague et publie sur accord. |
 | `/max:hotfix` | Corrige en urgence la version déployée, test d'abord, puis backport. |
+| `/max:changelog` | Tient le `CHANGELOG.md` à jour depuis la dernière version taguée, sans doublon. |
 | `/max:versioning` | Monte la version de ce plugin. Ne vaut que dans ce dépôt. |
 
 ### Infrastructure et workflows
@@ -134,6 +141,7 @@ Max est conçu pour Claude Code et n'a pas encore été validé sur Codex :
 | `/max:kubernetes` | Écrit et débogue manifestes, Kustomize et Helm, en lecture seule sur le cluster par défaut. |
 | `/max:ci` | Écrit, accélère et débogue les workflows GitHub Actions. |
 | `/max:agent-workflow` | Conçoit un workflow agentique : découpage, orchestration, vérification, garde-fous. |
+| `/max:preprod` | Contrôle la mise en production (CI, tests, migrations, variables, retour arrière) et rend go ou no-go. Ne déploie rien. |
 
 ## Fonctionnement
 
@@ -165,7 +173,7 @@ Symfony, Laravel, Django, Nuxt, Vue, React et Next.js ont leurs règles. Une aut
 | `security-reviewer` | `/max:review` | Failles applicatives dans le diff. |
 | `standards-reviewer` | `/max:review` | Standards, performance, couverture de tests. |
 | `frontend-reviewer` | `/max:review`, si le diff touche du front | Hydratation, réactivité, accessibilité, poids du paquet, SEO. |
-| `dependencies-auditor` | `/max:security` | Vulnérabilités connues des dépendances. |
+| `dependencies-auditor` | `/max:security`, `/max:deps` | Vulnérabilités connues des dépendances. |
 | `docker-auditor` | `/max:security`, si Docker est présent | Images, privilèges, secrets, ports. |
 | `actions-auditor` | `/max:security`, si des workflows existent | Épinglage, permissions, déclencheurs, injections. |
 | `codebase-surveyor` | `/max:dev`, `/max:debug`, `/max:maintenance`, `/max:refactor`, `/max:perf`, `/max:explain` | Exploration d'un gros projet. |
@@ -186,7 +194,7 @@ max-coding-agents-skills/
 │   ├── security-reviewer.md       # /max:review : failles applicatives dans le diff
 │   ├── standards-reviewer.md      # /max:review : standards, performance, couverture de tests
 │   ├── frontend-reviewer.md       # /max:review : ajouté si le diff touche du front
-│   ├── dependencies-auditor.md    # /max:security : lockfiles, avis, Dependabot
+│   ├── dependencies-auditor.md    # /max:security, /max:deps : lockfiles, avis, Dependabot
 │   ├── docker-auditor.md          # /max:security : images, privilèges, secrets, ports
 │   ├── actions-auditor.md         # /max:security : workflows GitHub Actions
 │   ├── codebase-surveyor.md       # dev, debug, maintenance, refactor, perf, explain : exploration d'un gros projet
@@ -231,7 +239,15 @@ max-coding-agents-skills/
 │   ├── docker/SKILL.md            # Dockerfile, Compose, Makefile
 │   ├── kubernetes/SKILL.md        # manifestes, Kustomize, Helm
 │   ├── ci/SKILL.md                # workflows GitHub Actions
-│   └── agent-workflow/SKILL.md    # conception d'un workflow agentique
+│   ├── agent-workflow/SKILL.md    # conception d'un workflow agentique
+│   ├── deps/SKILL.md              # mise à jour des dépendances par lots
+│   ├── changelog/SKILL.md         # CHANGELOG.md depuis la dernière version taguée
+│   ├── env/SKILL.md               # variables d'environnement lues, déclarées, manquantes
+│   ├── secrets/SKILL.md           # recherche de secrets dans l'arbre et l'historique
+│   ├── seo/SKILL.md               # SEO technique d'un site web
+│   ├── onboarding/SKILL.md        # commandes vérifiées et fiche « travailler ici »
+│   ├── preprod/SKILL.md           # contrôle avant mise en production, sans déployer
+│   └── stack-add/SKILL.md         # ajoute une stack à la détection de Max
 ├── stacks/                        # règles de chaque techno, chargées à la demande
 │   ├── DETECT.md                  # procédure de détection et valeurs par défaut par langage
 │   ├── detect.sh                  # script de détection (lecture seule)

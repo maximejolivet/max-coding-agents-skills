@@ -14,7 +14,7 @@ Un agent est un fichier `agents/<nom>.md`, appelé `max:<nom>`. Il lit et rappor
 | `security-reviewer` | `/max:review` | Read, Grep, Glob, Bash | défaut |
 | `standards-reviewer` | `/max:review` | Read, Grep, Glob, Bash | défaut |
 | `frontend-reviewer` | `/max:review`, si le diff touche du front | Read, Grep, Glob, Bash | défaut |
-| `dependencies-auditor` | `/max:security` | Read, Grep, Glob, Bash, WebFetch | défaut |
+| `dependencies-auditor` | `/max:security`, `/max:deps` | Read, Grep, Glob, Bash, WebFetch | défaut |
 
 | Agent | Lancé par | Outils | Modèle |
 | :-- | :-- | :-- | :-- |
