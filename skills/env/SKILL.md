@@ -20,8 +20,7 @@ Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." 
 2. **Lire les usages dans le code.** Chercher `process.env.`, `import.meta.env.`, `env(`, `getenv(`, `os.environ`, `$_ENV`, `%env(`, `runtimeConfig` et les équivalents de la stack.
 3. **Croiser** et classer : manquante (lue, non déclarée), orpheline (déclarée, jamais lue), sans repli (lue sans valeur par défaut et absente d'un environnement), exposée (préfixe public comme `NUXT_PUBLIC_`, `NEXT_PUBLIC_` ou `VITE_` sur un nom qui ressemble à un secret : KEY, SECRET, TOKEN, PASSWORD).
 4. **Interroger les services** en lecture seule, noms seulement : `vercel env ls` et `gh secret list`. Absent ou non authentifié : « (indispo) ».
-5. **Rendre le tableau** : nom, constat, `fichier:ligne`, action proposée. Aucune valeur.
-6. **Proposer les corrections** : une ligne d'exemple fictive dans `.env.example`, suppression des orphelines. Appliquer sur accord.
+5. **Rendre le tableau et proposer les corrections** : nom, constat, `fichier:ligne`, action proposée, sans aucune valeur. Corrections : une ligne d'exemple fictive dans `.env.example`, suppression des orphelines. Appliquer sur accord.
 
 ## Points d'arrêt
 

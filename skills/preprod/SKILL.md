@@ -15,13 +15,10 @@ Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." 
 
 ## Étapes
 
-1. **Fixer la cible** : tag ou commit à déployer, environnement (production par défaut, à confirmer), version précédente pour le retour arrière.
-2. **Vérifier l'état git** : arbre propre, cible présente sur la branche par défaut à jour (`git fetch`, puis `git rev-list --count HEAD..origin/<défaut>`).
-3. **Vérifier la CI** sur la cible : `gh run list --branch <défaut> --limit 3`. Relever le résultat réel.
-4. **Reproduire les tests et le build** avec le runner. Un outil absent se note « (indispo) ».
-5. **Examiner les changements risqués** : `git diff <précédent>..<cible> --stat`, puis recherche de `DROP`, de renommage d'URL, de changement de format et de flags à activer. Pour chaque migration en attente, vérifier qu'elle est réversible et sans verrou long (`/max:migrate-db` si doute).
-6. **Vérifier les variables** avec `/max:env` pour la cible, et retenir les manquantes.
-7. **Rendre le verdict** en tableau : contrôle, résultat (passé, échoué, non vérifié), preuve. Go seulement si aucun contrôle n'échoue et aucun bloquant n'est non vérifié.
+1. **Fixer la cible et l'état git.** Tag ou commit à déployer, environnement (production par défaut, à confirmer), version précédente pour le retour arrière. Arbre propre, cible présente sur la branche par défaut à jour (`git fetch`, puis `git rev-list --count HEAD..origin/<défaut>`).
+2. **Vérifier la CI et reproduire le build.** `gh run list --branch <défaut> --limit 3` sur la cible, puis tests et build avec le runner. Un outil absent se note « (indispo) ».
+3. **Examiner le risque.** `git diff <précédent>..<cible> --stat`, puis recherche de `DROP`, de renommage d'URL, de changement de format et de flags à activer. Pour chaque migration en attente, vérifier qu'elle est réversible et sans verrou long (`/max:migrate-db` si doute). Lancer `/max:env` pour la cible, et vérifier que la version précédente est disponible (tag ou image).
+4. **Rendre le verdict** en tableau : contrôle, résultat (passé, échoué, non vérifié), preuve. Go seulement si aucun contrôle n'échoue et aucun bloquant n'est non vérifié.
 
 ## Points d'arrêt
 

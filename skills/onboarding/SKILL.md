@@ -16,12 +16,11 @@ Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." 
 
 ## Étapes
 
-1. **Confronter la documentation au code.** Relever les commandes annoncées dans les documents et les comparer aux fichiers réels : `Makefile`, `scripts` de `package.json` ou `composer.json`, `docker-compose*`. Chaque écart est noté.
-2. **Lister les commandes** par usage : installation, lancement, tests, lint, base de données (migrations, jeux de données).
-3. **Vérifier dans l'ordre, sans rien installer.** Une dépendance absente se note « (indispo) » et attend l'accord. Les commandes qui écrivent (migration, seed) ne tournent que sur un environnement local, et sur accord.
-4. **Relever les conventions** : branche, commits, PR, langue, selon `CONTRIBUTING.md` puis `regles.md`.
-5. **Rédiger la fiche** (modèle de l'annexe), 40 lignes au plus, et la montrer. L'écrire dans `CONTRIBUTING.md` ou `docs/onboarding.md` sur accord.
-6. **Lister les écarts** entre documentation et réalité, en question séparée.
+1. **Confronter la documentation au code.** Relever les commandes annoncées dans les documents et les comparer aux fichiers réels : `Makefile`, `scripts` de `package.json` ou `composer.json`, `docker-compose*`. Chaque écart est noté. Classer les commandes par usage : installation, lancement, tests, lint, base de données (migrations, jeux de données).
+2. **Vérifier dans l'ordre, sans rien installer.** Une dépendance absente se note « (indispo) » et attend l'accord. Les commandes qui écrivent (migration, seed) ne tournent que sur un environnement local, et sur accord.
+3. **Relever les conventions** : branche, commits, PR, langue, selon `CONTRIBUTING.md` puis `regles.md`.
+4. **Rédiger la fiche** (modèle de l'annexe), 40 lignes au plus, et la montrer. L'écrire dans `CONTRIBUTING.md` ou `docs/onboarding.md` sur accord.
+5. **Lister les écarts** entre documentation et réalité, en question séparée.
 
 ## Points d'arrêt
 
