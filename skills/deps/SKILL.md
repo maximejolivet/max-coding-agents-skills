@@ -16,13 +16,11 @@ Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." 
 
 ## Étapes
 
-1. **Lister.** Lancer la commande de l'écosystème qui liste les paquets en retard (`npm outdated`, `composer outdated`, `pip list --outdated`, `go list -m -u all`, `cargo outdated` si installé). Lister aussi les PR ouvertes par Renovate ou Dependabot : `gh pr list --search "author:app/renovate OR author:app/dependabot"`.
-2. **Classer** en trois lots : patch, mineure, majeure. Une majeure à changement cassant connu a son lot à part.
-3. **Lire les notes** de chaque majeure (changelog du paquet ou release GitHub). Repérer les appels touchés dans le code avec une recherche sur les imports et les noms d'API.
-4. **Appliquer un lot** sur une branche `chore/deps-<lot>` depuis la branche par défaut à jour. Monter les versions avec le gestionnaire du projet, jamais à la main dans le lockfile. Lancer les tests et le lint du runner.
-5. **Isoler un échec.** Si le lot casse, retirer les paquets fautifs par moitiés jusqu'au coupable, puis le traiter dans un lot dédié.
-6. **Auditer le lot.** Confier la recherche de vulnérabilités connues à l'agent `max:dependencies-auditor`, avec la liste exacte des paquets montés.
-7. **Préparer une PR en Draft par lot** avec `/max:pull-request`. Le corps donne un tableau : paquet, version avant, version après, risque, résultat des tests.
+1. **Lister et classer.** Lancer la commande de l'écosystème qui liste les paquets en retard (`npm outdated`, `composer outdated`, `pip list --outdated`, `go list -m -u all`, `cargo outdated` si installé), et les PR Renovate ou Dependabot : `gh pr list --search "author:app/renovate OR author:app/dependabot"`. Classer en trois lots : patch, mineure, majeure. Une majeure à changement cassant connu a son lot à part.
+2. **Lire les notes** de chaque majeure (changelog du paquet ou release GitHub). Repérer les appels touchés dans le code avec une recherche sur les imports et les noms d'API.
+3. **Appliquer et isoler.** Sur une branche `chore/deps-<lot>` depuis la branche par défaut à jour, monter les versions avec le gestionnaire du projet, jamais à la main dans le lockfile, puis lancer tests et lint du runner. Si le lot casse, retirer les paquets fautifs par moitiés jusqu'au coupable, et le traiter dans un lot dédié.
+4. **Auditer le lot.** Confier la recherche de vulnérabilités connues à l'agent `max:dependencies-auditor`, avec la liste exacte des paquets montés.
+5. **Préparer une PR en Draft par lot** avec `/max:pull-request`. Le corps donne un tableau : paquet, version avant, version après, risque, résultat des tests.
 
 ## Points d'arrêt
 

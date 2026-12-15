@@ -16,13 +16,11 @@ Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." 
 
 ## Étapes
 
-1. **Nommer la stack** : identifiant en minuscules et tirets, nature (langage, framework, parent éventuel). Demander si l'identifiant existe déjà ou si le parent est ambigu.
-2. **Trouver un modèle** : repérer dans `stacks/detect.sh` une stack voisine (même langage ou framework parent) et copier sa structure.
-3. **Ajouter la détection** dans `stacks/detect.sh` : la ligne `emit framework <id> …` et, s'il y a un parent, le `case` correspondant.
-4. **Créer `stacks/<id>/INDEX.md`** avec `## core` et les seules sections utiles aux natures de skill.
-5. **Mettre à jour `stacks/DETECT.md`** : ajouter l'identifiant au tableau `framework`, retirer la stack du tableau des indices sans ressource.
-6. **Tester la détection** sur un dépôt d'essai créé hors du dépôt Max : `sh stacks/detect.sh <dossier>` doit annoncer la nouvelle stack.
-7. **Lancer `sh tests/check.sh`** et rendre le résultat tel quel.
+1. **Nommer la stack et trouver un modèle.** Identifiant en minuscules et tirets, nature (langage, framework, parent éventuel). Demander si l'identifiant existe déjà ou si le parent est ambigu. Repérer dans `stacks/detect.sh` une stack voisine (même langage ou framework parent) et copier sa structure.
+2. **Ajouter la détection** dans `stacks/detect.sh` : la ligne `emit framework <id> …` et, s'il y a un parent, le `case` correspondant.
+3. **Créer l'INDEX et mettre à jour DETECT.** Créer `stacks/<id>/INDEX.md` avec `## core` et les seules sections utiles aux natures de skill. Dans `stacks/DETECT.md`, ajouter l'identifiant au tableau `framework` et retirer la stack du tableau des indices sans ressource.
+4. **Tester la détection** sur un dépôt d'essai créé hors du dépôt Max : `sh stacks/detect.sh <dossier>` doit annoncer la nouvelle stack.
+5. **Lancer `sh tests/check.sh`** et rendre le résultat tel quel.
 
 ## Points d'arrêt
 
