@@ -18,10 +18,9 @@ Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." 
 
 1. **Lire le rendu.** Vérifier que le contenu principal sort dans le HTML initial, sans JavaScript. Un rendu vide côté serveur est un écart bloquant.
 2. **Lire les métadonnées** dans le code de chaque gabarit : `<title>`, `meta description`, `canonical`, `og:*`, `hreflang`, `meta robots`.
-3. **Contrôler les fichiers de référence** : `robots.txt` (pages autorisées, sitemap déclaré), `sitemap.xml` (URLs valides, sans 404 ni redirection).
-4. **Valider les données structurées** localement : JSON-LD bien formé, type adapté, champs requis présents. Aucun validateur en ligne sans accord.
-5. **Mesurer les codes HTTP** des URLs de la liste bornée, en lecture : `curl -sI <url>`. Relever les 404, 5xx et chaînes de redirection.
-6. **Corriger** par gravité sur `fix/seo-<slug>` : bloquant (noindex, 5xx, rendu vide), important (title dupliqué, description absente, canonical manquant), mineur. Refaire le contrôle après chaque lot : build, puis HTML brut.
+3. **Contrôler les fichiers de référence et les données structurées.** `robots.txt` (pages autorisées, sitemap déclaré), `sitemap.xml` (URLs valides, sans 404 ni redirection). Valider le JSON-LD localement : bien formé, type adapté, champs requis présents. Aucun validateur en ligne sans accord.
+4. **Mesurer les codes HTTP** des URLs de la liste bornée, en lecture : `curl -sI <url>`. Relever les 404, 5xx et chaînes de redirection.
+5. **Corriger** par gravité sur `fix/seo-<slug>` : bloquant (noindex, 5xx, rendu vide), important (title dupliqué, description absente, canonical manquant), mineur. Refaire le contrôle après chaque lot : build, puis HTML brut.
 
 ## Points d'arrêt
 

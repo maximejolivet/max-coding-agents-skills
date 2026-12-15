@@ -15,12 +15,10 @@ Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." 
 
 ## Étapes
 
-1. **Trouver la base.** Lancer `git describe --tags --abbrev=0`. Sans tag, demander la version de départ avant de lire tout l'historique.
-2. **Lister les changements.** Lancer `git log <tag>..HEAD --no-merges --oneline` et `gh pr list --state merged --base <défaut> --json number,title,labels,mergedAt`.
-3. **Classer** chaque entrée d'après son type `type(scope)` ou son label de PR. Les `chore`, `test` et `ci` sans effet pour l'utilisateur sont omis, sauf demande.
-4. **Rédiger** une ligne par entrée, pour un lecteur qui n'a pas lu le code : sans hash, sans jargon interne, avec le numéro de PR.
-5. **Comparer** à la section « Non publié » existante. Une entrée déjà présente n'est pas dupliquée.
-6. **Montrer le diff** de `CHANGELOG.md`, puis écrire le fichier sur accord. Vérifier l'ordre des versions et le lien de comparaison en bas.
+1. **Trouver la base et lister les changements.** Lancer `git describe --tags --abbrev=0`. Sans tag, demander la version de départ avant de lire tout l'historique. Puis `git log <tag>..HEAD --no-merges --oneline` et `gh pr list --state merged --base <défaut> --json number,title,labels,mergedAt`.
+2. **Classer et rédiger.** Classer chaque entrée d'après son type `type(scope)` ou son label de PR ; les `chore`, `test` et `ci` sans effet pour l'utilisateur sont omis, sauf demande. Une ligne par entrée, pour un lecteur qui n'a pas lu le code : sans hash, sans jargon interne, avec le numéro de PR.
+3. **Comparer** à la section « Non publié » existante. Une entrée déjà présente n'est pas dupliquée.
+4. **Montrer le diff** de `CHANGELOG.md`, puis écrire le fichier sur accord. Vérifier l'ordre des versions et le lien de comparaison en bas.
 
 ## Points d'arrêt
 
