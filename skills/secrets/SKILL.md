@@ -16,9 +16,9 @@ Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." 
 
 ## Étapes
 
-1. **Scanner l'arbre de travail** avec l'outil présent : `gitleaks detect --source . --no-git --redact`, ou `trufflehog filesystem . --no-update`.
-2. **Scanner l'historique** : `gitleaks detect --source . --redact`, ou `trufflehog git file://. --no-update`.
-3. **Sans outil**, chercher les motifs : clés AWS (`AKIA[0-9A-Z]{16}`), en-têtes de clé privée (`BEGIN .*PRIVATE KEY`), jetons GitHub (`gh[pousr]_`), jetons Slack (`xox[baprs]-`), clés Stripe live (`sk_live_`), `password=` ou `secret=` suivi d'une valeur. Le résultat est non exhaustif : le dire.
+1. **Scanner l'arbre de travail** avec l'outil présent : `gitleaks detect --source . --no-git --redact`, ou `trufflehog filesystem . --no-update --json` (sa sortie contient les valeurs : ne garder que chemin, ligne et détecteur).
+2. **Scanner l'historique** : `gitleaks detect --source . --redact`, ou `trufflehog git file://. --no-update --json`, avec le même filtrage.
+3. **Sans outil**, chercher les motifs : clés AWS (`AKIA[0-9A-Z]{16}`), en-têtes de clé privée (`BEGIN .*PRIVATE KEY`), jetons GitHub (`gh[pousr]_`), jetons Slack (`xox[baprs]-`), clés Stripe live (`sk_live_`), `password=` ou `secret=` suivi d'une valeur. Ne jamais afficher la ligne trouvée : `git grep -lIE '<motif>'` ne donne que les noms de fichiers, `git grep -cIE` les compteurs, et l'historique se lit de la même façon sur `git log -p --all`. Le résultat est non exhaustif : le dire.
 4. **Classer** chaque détection : active (valeur valable, ou inconnue), révoquée, faux positif (exemple ou fixture fictive).
 5. **Rendre le rapport** : nombre par type, `fichier:ligne`, classe, action. Afficher seulement le fichier, la ligne et le type de motif, jamais la valeur.
 6. **Proposer la suite** pour chaque fuite active : rotation chez le fournisseur d'abord, puis purge de l'historique si nécessaire.
