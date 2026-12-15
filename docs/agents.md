@@ -15,9 +15,6 @@ Un agent est un fichier `agents/<nom>.md`, appelé `max:<nom>`. Il lit et rappor
 | `standards-reviewer` | `/max:review` | Read, Grep, Glob, Bash | défaut |
 | `frontend-reviewer` | `/max:review`, si le diff touche du front | Read, Grep, Glob, Bash | défaut |
 | `dependencies-auditor` | `/max:security`, `/max:deps` | Read, Grep, Glob, Bash, WebFetch | défaut |
-
-| Agent | Lancé par | Outils | Modèle |
-| :-- | :-- | :-- | :-- |
 | `docker-auditor` | `/max:security` | Read, Grep, Glob, Bash | défaut |
 | `actions-auditor` | `/max:security` ; lu par `/max:pr-review` | Read, Grep, Glob, Bash | défaut |
 | `codebase-surveyor` | `/max:dev`, `/max:debug`, `/max:maintenance`, `/max:refactor`, `/max:perf`, `/max:explain` | Read, Grep, Glob, Bash | `sonnet` |
