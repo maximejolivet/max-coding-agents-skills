@@ -173,7 +173,7 @@ Symfony, Laravel, Django, Nuxt, Vue, React et Next.js ont leurs règles. Une aut
 | `security-reviewer` | `/max:review` | Failles applicatives dans le diff. |
 | `standards-reviewer` | `/max:review` | Standards, performance, couverture de tests. |
 | `frontend-reviewer` | `/max:review`, si le diff touche du front | Hydratation, réactivité, accessibilité, poids du paquet, SEO. |
-| `dependencies-auditor` | `/max:security` | Vulnérabilités connues des dépendances. |
+| `dependencies-auditor` | `/max:security`, `/max:deps` | Vulnérabilités connues des dépendances. |
 | `docker-auditor` | `/max:security`, si Docker est présent | Images, privilèges, secrets, ports. |
 | `actions-auditor` | `/max:security`, si des workflows existent | Épinglage, permissions, déclencheurs, injections. |
 | `codebase-surveyor` | `/max:dev`, `/max:debug`, `/max:maintenance`, `/max:refactor`, `/max:perf`, `/max:explain` | Exploration d'un gros projet. |
@@ -194,7 +194,7 @@ max-coding-agents-skills/
 │   ├── security-reviewer.md       # /max:review : failles applicatives dans le diff
 │   ├── standards-reviewer.md      # /max:review : standards, performance, couverture de tests
 │   ├── frontend-reviewer.md       # /max:review : ajouté si le diff touche du front
-│   ├── dependencies-auditor.md    # /max:security : lockfiles, avis, Dependabot
+│   ├── dependencies-auditor.md    # /max:security, /max:deps : lockfiles, avis, Dependabot
 │   ├── docker-auditor.md          # /max:security : images, privilèges, secrets, ports
 │   ├── actions-auditor.md         # /max:security : workflows GitHub Actions
 │   ├── codebase-surveyor.md       # dev, debug, maintenance, refactor, perf, explain : exploration d'un gros projet
