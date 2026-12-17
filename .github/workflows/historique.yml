@@ -1,0 +1,45 @@
+name: historique
+
+# Ouvre une issue fermée « Historique » pour chaque PR fusionnée.
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  historique:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.pull_request.number }}
+      TITLE: ${{ github.event.pull_request.title }}
+      URL: ${{ github.event.pull_request.html_url }}
+      MERGED_AT: ${{ github.event.pull_request.merged_at }}
+      CREATED_AT: ${{ github.event.pull_request.created_at }}
+      PR_BODY: ${{ github.event.pull_request.body }}
+    steps:
+      - name: Crée l'issue d'historique et la ferme
+        run: |
+          set -eu
+          gh label create historique --repo "$REPO" --color 0E8A16 \
+            --description "Historique des PR du plugin" --force
+          {
+            printf 'Historique de la PR #%s.\n\n' "$NUMBER"
+            printf -- '- Ouverte le : %s\n' "${CREATED_AT%%T*}"
+            printf -- '- Fusionnée le : %s\n' "${MERGED_AT%%T*}"
+            printf -- '- PR : %s\n\n' "$URL"
+            printf '<details><summary>Description de la PR</summary>\n\n'
+            printf '%s' "$PR_BODY" | head -c 60000
+            printf '\n\n</details>\n'
+          } > "$RUNNER_TEMP/body.md"
+          issue_url=$(gh issue create --repo "$REPO" \
+            --title "Historique PR #$NUMBER : $TITLE" \
+            --body-file "$RUNNER_TEMP/body.md" --label historique)
+          gh issue close "$issue_url" --repo "$REPO" --reason completed
+          echo "Issue créée et fermée : $issue_url"
