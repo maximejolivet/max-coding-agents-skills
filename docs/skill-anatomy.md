@@ -69,7 +69,7 @@ Chemins : `<max>` est la racine de Max, résolue par la première ligne des pré
 
 | Besoin | Ligne à écrire |
 | :-- | :-- |
-| Charger une stack | Détecter la stack : suivre `<max>/stacks/DETECT.md`, nature **review** |
+| Charger une stack | Détecter la stack : suivre `<max>/stacks/detect.md`, nature **review** |
 | Lire la liste de contrôle d'un agent | Lire la section `## Contrôles` de `<max>/agents/<nom>.md` |
 | Reprendre le déroulé d'un autre skill | Lire `<max>/skills/<autre>/SKILL.md` |
 
@@ -86,4 +86,4 @@ Et sur le fond :
 - Français, phrases courtes, impératif.
 - Un skill ne décrit que ce que Claude ne ferait pas correctement seul.
 - Les consignes de réponse à Maxime s'écrivent dans `references/regles.md`.
-- Un nouveau skill s'ajoute au README, à `marketplace.json` et à `tests/SCENARIOS.md`.
+- Un nouveau skill s'ajoute au README, à `marketplace.json` et à `tests/scenarios.md`.

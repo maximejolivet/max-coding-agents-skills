@@ -18,7 +18,7 @@ Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." 
    ls .github/workflows/*.y*ml .github/dependabot.yml 2>/dev/null
    ```
 
-3. Détecter la stack : suivre `<max>/stacks/DETECT.md`, nature **security**. Son tableau « Défauts par langage » donne la commande d'audit de chaque écosystème.
+3. Détecter la stack : suivre `<max>/stacks/detect.md`, nature **security**. Son tableau « Défauts par langage » donne la commande d'audit de chaque écosystème.
 
 ## Étapes
 

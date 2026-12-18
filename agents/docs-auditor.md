@@ -1,6 +1,6 @@
 ---
-name: docs-updater
-description: Compare la documentation du dépôt du plugin Max (README.md, CLAUDE.md, CONTRIBUTING.md, docs/, tests/SCENARIOS.md) à ses skills, agents, stacks et versions, et rend la liste exacte des corrections. Lecture seule ; s'arrête hors du dépôt du plugin. Lancé sur demande explicite de Maxime.
+name: docs-auditor
+description: Compare la documentation du dépôt du plugin Max (README.md, CLAUDE.md, CONTRIBUTING.md, docs/, tests/scenarios.md) à ses skills, agents, stacks et versions, et rend la liste exacte des corrections. Lecture seule ; s'arrête hors du dépôt du plugin. Lancé sur demande explicite de Maxime.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
@@ -23,18 +23,18 @@ Skills :
 
 - Chaque dossier de `skills/` est cité `/max:<nom>` dans le README et dans `marketplace.json`.
 - Chaque skill lit `references/regles.md` dans ses préalables.
-- Le tableau des natures de `stacks/DETECT.md` cite chaque skill qui charge une stack.
+- Le tableau des natures de `stacks/detect.md` cite chaque skill qui charge une stack.
 
 Agents et stacks :
 
-- `docs/agents.md` : appelant, outils et modèle de chaque agent, d'après son frontmatter et les skills qui le lancent.
+- `docs/AGENTS.md` : appelant, outils et modèle de chaque agent, d'après son frontmatter et les skills qui le lancent.
 - La liste des stacks du README correspond à `stacks/` et à `stacks/detect.sh`.
 
 Versions et liens :
 
 - Même version dans `plugin.json`, `marketplace.json`, le badge du README et `CLAUDE.md`.
 - Chaque lien relatif et chaque chemin cité (`tests/check.sh`, `stacks/detect.sh`…) existe.
-- `tests/SCENARIOS.md` ne cite aucun skill ou agent disparu.
+- `tests/scenarios.md` ne cite aucun skill ou agent disparu.
 
 ## Sortie
 

@@ -11,7 +11,7 @@ argument-hint: "[tag | commit | environnement]"
 Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." && pwd)`.
 
 1. Lire `<max>/references/regles.md`, une fois par session.
-2. Détecter la stack : suivre `<max>/stacks/DETECT.md`, nature **deploy**. Le runner fixe les commandes de test et de build.
+2. Détecter la stack : suivre `<max>/stacks/detect.md`, nature **deploy**. Le runner fixe les commandes de test et de build.
 
 ## Étapes
 

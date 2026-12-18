@@ -13,7 +13,7 @@ Closes #<issue> - <the problem or the need, in one paragraph>
 ## Verification
 
 - [ ] `sh tests/check.sh` passes
-- [ ] <scenario of tests/SCENARIOS.md replayed, with its result>
+- [ ] <scenario of tests/scenarios.md replayed, with its result>
 
 ### Manual test
 

@@ -11,7 +11,7 @@ argument-hint: "[numéro d'issue, ticket ou demande]"
 Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." && pwd)`.
 
 1. Lire `<max>/references/regles.md`, une fois par session. Elle donne la branche par défaut (`<défaut>`).
-2. Détecter la stack : suivre `<max>/stacks/DETECT.md`, nature **dev**.
+2. Détecter la stack : suivre `<max>/stacks/detect.md`, nature **dev**.
 3. Lire la demande : l'issue (`gh issue view <n>`) ou le ticket. Sans demande écrite : demander l'intention en une ligne.
 4. Lancer `git tag --sort=-v:refname | head -5` et `gh release list --limit 5` : trouver la version livrée.
 5. Lancer `gh issue list --search "<mots-clés>" --state all` : chercher un doublon ou un précédent.

@@ -13,7 +13,7 @@ Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." 
 1. Lancer `sh "<max>/stacks/detect.sh"` : la ligne `framework	react` doit sortir.
 2. Lire `<max>/references/regles.md`, une fois par session.
 3. Lire `<max>/skills/dev/SKILL.md` : ses préalables, ses étapes, ses points d'arrêt et ses limites s'appliquent en entier. Ses chemins `<max>/…` partent de la même racine.
-4. Lire `<max>/stacks/react/INDEX.md`, sections `core` et `dev`. Sur un projet Next.js, lire d'abord `<max>/stacks/nextjs/INDEX.md`.
+4. Lire `<max>/stacks/react/index.md`, sections `core` et `dev`. Sur un projet Next.js, lire d'abord `<max>/stacks/nextjs/index.md`.
 
 ## Étapes
 

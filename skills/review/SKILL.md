@@ -20,7 +20,7 @@ Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." 
    | Rien, sur une branche | `git diff <défaut>...HEAD` |
    | Rien, sur `<défaut>` | `git diff`, `git diff --cached` |
 
-3. Détecter la stack : suivre `<max>/stacks/DETECT.md`, nature **review**.
+3. Détecter la stack : suivre `<max>/stacks/detect.md`, nature **review**.
 4. Mesurer : `git diff --shortstat <défaut>...HEAD`, ou la liste des fichiers de la PR.
 
 ## Étapes
