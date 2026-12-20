@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://www.maxime.bzh/maxime-black.svg" alt="Maxime" height="80" align="middle">
-&nbsp;&nbsp;&nbsp;&nbsp;
+
 <a href="https://github.com/maximejolivet"><img src="https://wsrv.nl/?url=github.com/maximejolivet.png&w=160&h=160&fit=cover&mask=circle" alt="maximejolivet" width="80" height="80" align="middle"></a>
+&nbsp;&nbsp;<img src="https://www.maxime.bzh/logo-max-ia-plugin.png" alt="Logo Max" height="80" align="middle">
 
 <br>
 
@@ -36,6 +36,12 @@ Max est un plugin [Claude Code](https://claude.com/claude-code) pour les projets
 - **Des relectures en parallèle.** Sur un gros diff, des sous-agents relisent la correction, la sécurité, les standards et le front.
 - **Prudent par défaut.** PR en Draft, revue postée sur accord, cluster en lecture seule.
 - **Vérifié.** Aucun contrôle n'est déclaré passé sans avoir tourné.
+
+<div align="center">
+
+<img src="docs/architecture.svg" alt="Vue d'ensemble du plugin Max v1.0.27 : Claude Code charge les skills, les sous-agents et les hooks ; les skills détectent la stack ; tests/check.sh vérifie le dépôt" width="900">
+
+</div>
 
 ## Installer
 
