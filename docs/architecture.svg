@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 580" role="img" aria-labelledby="max-plugin-overview-title max-plugin-overview-desc">
+        <title id="max-plugin-overview-title">Plugin Max : vue d'ensemble</title>
+        <desc id="max-plugin-overview-desc">Claude Code charge les 37 skills, les 9 sous-agents et les 7 hooks du plugin Max ; les skills détectent la stack et lancent les sous-agents, tandis que tests/check.sh vérifie la cohérence du dépôt.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <text x="40" y="56" fill="#2d3142" font-family="'Instrument Serif', serif" font-size="26">Plugin Max</text>
+                <!-- Flux : tracés d'abord, boîtes ensuite -->
+        <!-- Utilisateur -> Claude Code -->
+        <path d="M240,160 H262 Q270,160 270,168 V222 Q270,230 278,230 H300" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Marketplace -> Claude Code -->
+        <path d="M240,340 H262 Q270,340 270,332 V258 Q270,250 278,250 H300" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Claude Code -> Skills -->
+        <path d="M500,230 H522 Q530,230 530,222 V168 Q530,160 538,160 H560" fill="none" stroke="#bf4520" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <!-- Claude Code -> Hooks -->
+        <path d="M500,270 H522 Q530,270 530,278 V332 Q530,340 538,340 H560" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Skills -> Sous-agents -->
+        <path d="M760,160 H820" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Skills -> Stacks -->
+        <path d="M760,186 H786 Q790,186 790,190 V332 Q790,340 798,340 H820" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- tests/check.sh -> Claude Code (vérifie, pointillés) -->
+        <path d="M340,418 V292" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+        <!-- Étiquettes d'arcs -->
+        <rect x="770" y="136" width="40" height="14" fill="#f5f5f5"/>
+        <text x="790" y="147" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="8" letter-spacing="0.06em" text-anchor="middle">LANCE</text>
+        <rect x="346" y="346" width="58" height="14" fill="#f5f5f5"/>
+        <text x="350" y="357" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="8" letter-spacing="0.06em">VÉRIFIE</text>
+
+        <!-- Utilisateur -->
+        <rect x="40" y="120" width="200" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="40" y="120" width="200" height="80" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <rect x="50" y="132" width="96" height="16" rx="2" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="0.8"/>
+        <text x="58" y="143" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="7" letter-spacing="1.2">UTILISATEUR</text>
+        <text x="50" y="168" fill="#2d3142" font-family="'Geist', sans-serif" font-size="13" font-weight="600">Maxime</text>
+        <text x="50" y="186" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="9">/max:&lt;nom&gt;</text>
+
+        <!-- Marketplace GitHub -->
+        <rect x="40" y="300" width="200" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="40" y="300" width="200" height="80" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <rect x="50" y="312" width="96" height="16" rx="2" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="0.8"/>
+        <text x="58" y="323" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="7" letter-spacing="1.2">DISTRIBUTION</text>
+        <text x="50" y="348" fill="#2d3142" font-family="'Geist', sans-serif" font-size="13" font-weight="600">Marketplace GitHub</text>
+        <text x="50" y="366" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="9">.claude-plugin/*.json</text>
+
+        <!-- Claude Code -->
+        <rect x="300" y="210" width="200" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="300" y="210" width="200" height="80" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <rect x="310" y="222" width="96" height="16" rx="2" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="0.8"/>
+        <text x="318" y="233" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="7" letter-spacing="1.2">HARNAIS</text>
+        <text x="310" y="258" fill="#2d3142" font-family="'Geist', sans-serif" font-size="13" font-weight="600">Claude Code</text>
+        <text x="310" y="276" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="9">charge skills et hooks</text>
+
+        <!-- Skills (focal) -->
+        <rect x="560" y="120" width="200" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="560" y="120" width="200" height="80" rx="6" fill="#bf4520" fill-opacity="0.08" stroke="#bf4520" stroke-width="1.2"/>
+        <rect x="570" y="132" width="96" height="16" rx="2" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="0.8"/>
+        <text x="578" y="143" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="7" letter-spacing="1.2">SKILLS</text>
+        <text x="570" y="168" fill="#2d3142" font-family="'Geist', sans-serif" font-size="13" font-weight="600">37 skills</text>
+        <text x="570" y="186" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="9">skills/&lt;nom&gt;/SKILL.md</text>
+
+        <!-- Hooks -->
+        <rect x="560" y="300" width="200" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="560" y="300" width="200" height="80" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <rect x="570" y="312" width="96" height="16" rx="2" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="0.8"/>
+        <text x="578" y="323" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="7" letter-spacing="1.2">GARDE-FOUS</text>
+        <text x="570" y="348" fill="#2d3142" font-family="'Geist', sans-serif" font-size="13" font-weight="600">7 hooks</text>
+        <text x="570" y="366" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="9">hooks.json → scripts/</text>
+
+        <!-- Sous-agents -->
+        <rect x="820" y="120" width="200" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="820" y="120" width="200" height="80" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <rect x="830" y="132" width="96" height="16" rx="2" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="0.8"/>
+        <text x="838" y="143" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="7" letter-spacing="1.2">AGENTS</text>
+        <text x="830" y="168" fill="#2d3142" font-family="'Geist', sans-serif" font-size="13" font-weight="600">9 sous-agents</text>
+        <text x="830" y="186" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="9">lecture seule</text>
+
+        <!-- Stacks -->
+        <rect x="820" y="300" width="200" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="820" y="300" width="200" height="80" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <rect x="830" y="312" width="96" height="16" rx="2" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="0.8"/>
+        <text x="838" y="323" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="7" letter-spacing="1.2">STACKS</text>
+        <text x="830" y="348" fill="#2d3142" font-family="'Geist', sans-serif" font-size="13" font-weight="600">17 technos</text>
+        <text x="830" y="366" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="9">stacks/detect.sh</text>
+
+        <!-- tests/check.sh -->
+        <rect x="300" y="420" width="200" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="300" y="420" width="200" height="80" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1"/>
+        <rect x="310" y="432" width="96" height="16" rx="2" fill="#f5f5f5" stroke="#bfc0c0" stroke-width="0.8"/>
+        <text x="318" y="443" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="7" letter-spacing="1.2">QUALITÉ</text>
+        <text x="310" y="468" fill="#2d3142" font-family="'Geist', sans-serif" font-size="13" font-weight="600">tests/check.sh</text>
+        <text x="310" y="486" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="9">567 contrôles</text>
+
+        <!-- Légende -->
+        <text x="40" y="550" fill="#5a6580" font-family="'Geist Mono', monospace" font-size="9">Trait plein : appel ou flux. Pointillés : vérification. Orange : point d'entrée des skills.</text>
+      </svg>
