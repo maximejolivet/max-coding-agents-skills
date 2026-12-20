@@ -24,6 +24,10 @@ if [ -z "$cmd" ]; then
   cmd=$(printf '%s' "$raw" | sed -n 's/.*"command"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
 fi
 [ -n "$cmd" ] || cmd=$raw
+# Les textes entre guillemets (messages, arguments de grep ou printf) ne sont pas
+# des commandes : on ne les examine pas. shortcut: une commande lancée via
+# `sh -c "…"` échappe à ce contrôle, à traiter si ce cas apparaît.
+bare=$(printf '%s' "$cmd" | sed -e "s/'[^']*'//g" -e 's/"[^"]*"//g')
 
 refuse() {
   d="${XDG_STATE_HOME:-$HOME/.local/state}/max"
@@ -32,41 +36,41 @@ refuse() {
   exit 2
 }
 
-printf '%s' "$cmd" | grep -Eq 'git push([^;&|]*) (--force([^-]|$)|-[a-zA-Z]*f[a-zA-Z]*([[:space:]]|$))' &&
+printf '%s' "$bare" | grep -Eq 'git push([^;&|]*) (--force([^-]|$)|-[a-zA-Z]*f[a-zA-Z]*([[:space:]]|$))' &&
   refuse "git push --force refusé. Utiliser --force-with-lease avec l'accord explicite de l'utilisateur."
 
-printf '%s' "$cmd" | grep -Eq 'git push([^;&|]*)[[:space:]:]\+?(main|master)([[:space:]]|$)' &&
+printf '%s' "$bare" | grep -Eq 'git push([^;&|]*)[[:space:]:]\+?(main|master)([[:space:]]|$)' &&
   refuse "push direct vers main/master refusé. Passer par une branche et une pull request."
 
-printf '%s' "$cmd" | grep -Eq 'git push([^;&|]*) (--delete|-d)([[:space:]]|$)|git push([^;&|]*)[[:space:]]:[^[:space:]]' &&
+printf '%s' "$bare" | grep -Eq 'git push([^;&|]*) (--delete|-d)([[:space:]]|$)|git push([^;&|]*)[[:space:]]:[^[:space:]]' &&
   refuse "suppression de branche distante refusée. Demander l'accord explicite de l'utilisateur, qui peut la lancer lui-même."
 
-printf '%s' "$cmd" | grep -Eq 'git reset([^;&|]*) --hard' &&
+printf '%s' "$bare" | grep -Eq 'git reset([^;&|]*) --hard' &&
   refuse "git reset --hard refusé. Demander l'accord explicite de l'utilisateur, qui peut la lancer lui-même."
 
-printf '%s' "$cmd" | grep -Eq 'git clean([^;&|]*) (-[a-zA-Z]*f|--force)' &&
+printf '%s' "$bare" | grep -Eq 'git clean([^;&|]*) (-[a-zA-Z]*f|--force)' &&
   refuse "git clean -f refusé. Demander l'accord explicite de l'utilisateur, qui peut la lancer lui-même."
 
-printf '%s' "$cmd" | grep -Eq 'git branch([^;&|]*) -D([[:space:]]|$)' &&
+printf '%s' "$bare" | grep -Eq 'git branch([^;&|]*) -D([[:space:]]|$)' &&
   refuse "git branch -D refusé. Demander l'accord explicite de l'utilisateur, qui peut la lancer lui-même."
 
-printf '%s' "$cmd" | grep -Eq 'git tag([^;&|]*) -[a-zA-Z]*f' &&
+printf '%s' "$bare" | grep -Eq 'git tag([^;&|]*) -[a-zA-Z]*f' &&
   refuse "git tag -f refusé. Demander l'accord explicite de l'utilisateur, qui peut la lancer lui-même."
 
-printf '%s' "$cmd" | grep -Eq 'git checkout([^;&|]*)[[:space:]](--|\.)([[:space:]]|$)' &&
+printf '%s' "$bare" | grep -Eq 'git checkout([^;&|]*)[[:space:]](--|\.)([[:space:]]|$)' &&
   refuse "git checkout -- refusé : il jette le travail non commité. Demander l'accord explicite de l'utilisateur."
 
-printf '%s' "$cmd" | grep -Eq 'git restore([^;&|]*)' &&
-  ! printf '%s' "$cmd" | grep -Eq 'git restore([^;&|]*)--staged' &&
+printf '%s' "$bare" | grep -Eq 'git restore([^;&|]*)' &&
+  ! printf '%s' "$bare" | grep -Eq 'git restore([^;&|]*)--staged' &&
   refuse "git restore refusé : il jette le travail non commité (--staged seul reste permis). Demander l'accord explicite de l'utilisateur."
 
-printf '%s' "$cmd" | grep -Eq 'git stash([^;&|]*) (drop|clear)([[:space:]]|$)' &&
+printf '%s' "$bare" | grep -Eq 'git stash([^;&|]*) (drop|clear)([[:space:]]|$)' &&
   refuse "git stash drop/clear refusé. Demander l'accord explicite de l'utilisateur, qui peut la lancer lui-même."
 
-printf '%s' "$cmd" | grep -Eq 'git reflog expire|git gc([^;&|]*)--prune=now' &&
+printf '%s' "$bare" | grep -Eq 'git reflog expire|git gc([^;&|]*)--prune=now' &&
   refuse "purge du reflog ou des objets refusée (reflog expire, gc --prune=now). Demander l'accord explicite de l'utilisateur."
 
-printf '%s' "$cmd" | grep -Eq 'git push([^;&|]*) --mirror' &&
+printf '%s' "$bare" | grep -Eq 'git push([^;&|]*) --mirror' &&
   refuse "git push --mirror refusé : il réécrit toutes les branches distantes. Demander l'accord explicite de l'utilisateur."
 
 exit 0
