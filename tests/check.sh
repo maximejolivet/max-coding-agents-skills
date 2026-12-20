@@ -446,7 +446,10 @@ if have git && have python3; then
   got=$(cd "$bd" && printf '%s' '{"tool_input":{"command":"git commit -m \"chore: essai\""}}' | sh "$OLDPWD/scripts/guard-commit.sh" >/dev/null 2>&1; echo $?)
   if [ "$got" = "2" ]; then ok "commit refusé sur main"; else ko "commit sur main : sortie $got, attendu 2"; fi
   (cd "$bd" && git checkout -q -b feat/essai)
-  got=$(cd "$bd" && printf '%s' '{"tool_input":{"command":"git commit -m \"chore: essai\""}}' | sh "$OLDPWD/scripts/guard-commit.sh" >/dev/null 2>&1; echo $?)
+  # gitleaks factice : la CI n'en installe pas, le garde-fou exige sa présence
+  stub=$(mktemp -d); printf '#!/bin/sh\nexit 0\n' > "$stub/gitleaks"; chmod +x "$stub/gitleaks"
+  got=$(cd "$bd" && printf '%s' '{"tool_input":{"command":"git commit -m \"chore: essai\""}}' | PATH="$stub:$PATH" sh "$OLDPWD/scripts/guard-commit.sh" >/dev/null 2>&1; echo $?)
+  rm -rf "$stub"
   if [ "$got" = "0" ]; then ok "commit accepté sur feat/essai"; else ko "commit sur feat/essai : sortie $got, attendu 0"; fi
   rm -rf "$bd"
 else
