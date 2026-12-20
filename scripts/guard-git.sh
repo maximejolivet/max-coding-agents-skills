@@ -1,31 +1,52 @@
 #!/bin/sh
-# Hook PreToolUse (Bash) : bloque les push git dangereux.
-# - force push (--force, -f ; --force-with-lease reste permis)
-# - push direct vers main ou master
-# Lit le JSON de l'évènement sur stdin ; sans python3, laisse passer.
+# Hook PreToolUse (Bash) : bloque les commandes git destructrices sans accord.
+# - git push --force / -f (--force-with-lease reste permis)
+# - push direct vers main ou master, y compris +main et HEAD:main
+# - git reset --hard, git clean -f, git branch -D, git tag -f
+# - suppression de branche distante (git push --delete, git push origin :branche)
+# Lit le JSON de l'évènement sur stdin. Sans python3, analyse le JSON brut.
 # Sortie 2 = commande refusée, le message va sur stderr.
 
-command -v python3 >/dev/null 2>&1 || exit 0
-
-cmd=$(python3 -c 'import json,sys
+raw=$(cat)
+cmd=""
+if command -v python3 >/dev/null 2>&1; then
+  cmd=$(printf '%s' "$raw" | python3 -c 'import json,sys
 try:
     print(json.load(sys.stdin).get("tool_input", {}).get("command", ""))
 except Exception:
     pass' 2>/dev/null)
-
-case "$cmd" in
-  *"git push"*) ;;
-  *) exit 0 ;;
-esac
-
-if printf '%s' "$cmd" | grep -Eq 'git push([^;&|]*) (--force([^-]|$)|-[a-zA-Z]*f[a-zA-Z]*([[:space:]]|$))'; then
-  echo "max: git push --force refusé. Utiliser --force-with-lease avec l'accord explicite de l'utilisateur." >&2
-  exit 2
 fi
-
-if printf '%s' "$cmd" | grep -Eq 'git push([^;&|]*)[[:space:]:](main|master)([[:space:]]|$)'; then
-  echo "max: push direct vers main/master refusé. Passer par une branche et une pull request." >&2
-  exit 2
+if [ -z "$cmd" ]; then
+  cmd=$(printf '%s' "$raw" | sed -n 's/.*"command"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
 fi
+[ -n "$cmd" ] || cmd=$raw
+
+refuse() {
+  d="${XDG_STATE_HOME:-$HOME/.local/state}/max"
+  mkdir -p "$d" 2>/dev/null && printf '%s %s %s\n' "$(date '+%Y-%m-%dT%H:%M:%S')" "$(basename "$0")" "$1" >> "$d/refus.log" 2>/dev/null
+  echo "max: $1" >&2
+  exit 2
+}
+
+printf '%s' "$cmd" | grep -Eq 'git push([^;&|]*) (--force([^-]|$)|-[a-zA-Z]*f[a-zA-Z]*([[:space:]]|$))' &&
+  refuse "git push --force refusé. Utiliser --force-with-lease avec l'accord explicite de l'utilisateur."
+
+printf '%s' "$cmd" | grep -Eq 'git push([^;&|]*)[[:space:]:]\+?(main|master)([[:space:]]|$)' &&
+  refuse "push direct vers main/master refusé. Passer par une branche et une pull request."
+
+printf '%s' "$cmd" | grep -Eq 'git push([^;&|]*) (--delete|-d)([[:space:]]|$)|git push([^;&|]*)[[:space:]]:[^[:space:]]' &&
+  refuse "suppression de branche distante refusée. Demander l'accord explicite de l'utilisateur, qui peut la lancer lui-même."
+
+printf '%s' "$cmd" | grep -Eq 'git reset([^;&|]*) --hard' &&
+  refuse "git reset --hard refusé. Demander l'accord explicite de l'utilisateur, qui peut la lancer lui-même."
+
+printf '%s' "$cmd" | grep -Eq 'git clean([^;&|]*) (-[a-zA-Z]*f|--force)' &&
+  refuse "git clean -f refusé. Demander l'accord explicite de l'utilisateur, qui peut la lancer lui-même."
+
+printf '%s' "$cmd" | grep -Eq 'git branch([^;&|]*) -D([[:space:]]|$)' &&
+  refuse "git branch -D refusé. Demander l'accord explicite de l'utilisateur, qui peut la lancer lui-même."
+
+printf '%s' "$cmd" | grep -Eq 'git tag([^;&|]*) -[a-zA-Z]*f' &&
+  refuse "git tag -f refusé. Demander l'accord explicite de l'utilisateur, qui peut la lancer lui-même."
 
 exit 0
