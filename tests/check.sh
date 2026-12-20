@@ -403,6 +403,10 @@ if have python3; then
   guard 0 'git stash push -u'
   guard 0 'git gc'
   guard 0 'git reflog show'
+  guard 0 "grep -c 'git restore' refus.log"
+  guard 0 'git commit -m "docs: git push --force is refused"'
+  guard 0 "printf '%s' 'git push origin main'"
+  guard 2 'git push --force "origin" feat/essai'
   got=$(printf 'pas du json' | sh scripts/guard-git.sh >/dev/null 2>&1; echo $?)
   [ "$got" = "0" ]; verdict "[0] entrée illisible : laisse passer" $?
 else
