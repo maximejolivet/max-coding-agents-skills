@@ -11,7 +11,7 @@
 **Des skills spécialisés pour agents de code IA : développer, relire, tester, livrer et sécuriser une application, de la première ligne de code à la production.**
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
-[![Version](https://img.shields.io/badge/version-1.0.25-lightgrey)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.0.26-lightgrey)](.claude-plugin/plugin.json)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 [![Check](https://img.shields.io/github/actions/workflow/status/maximejolivet/max-coding-agents-skills/check.yml?label=check)](https://github.com/maximejolivet/max-coding-agents-skills/actions/workflows/check.yml)
 [![Dernier commit](https://img.shields.io/github/last-commit/maximejolivet/max-coding-agents-skills)](https://github.com/maximejolivet/max-coding-agents-skills/commits/main)
@@ -29,7 +29,7 @@
 
 ## À propos
 
-Max est un plugin [Claude Code](https://claude.com/claude-code) pour les projets hébergés sur GitHub. Il réunit 35 skills, 9 sous-agents en lecture seule et les règles de 17 technos.
+Max est un plugin [Claude Code](https://claude.com/claude-code) pour les projets hébergés sur GitHub. Il réunit 37 skills, 9 sous-agents en lecture seule et les règles de 17 technos.
 
 - **Un cycle complet.** Chaque étape a son skill et renvoie vers la suivante, du développement à la pull request.
 - **Adapté au projet.** Max détecte la stack et applique les conventions du dépôt avant ses propres défauts.
@@ -143,6 +143,13 @@ Max est conçu pour Claude Code et n'a pas encore été validé sur Codex :
 | `/max:agent-workflow` | Conçoit un workflow agentique : découpage, orchestration, vérification, garde-fous. |
 | `/max:preprod` | Contrôle la mise en production (CI, tests, migrations, variables, retour arrière) et rend go ou no-go. Ne déploie rien. |
 
+### Outillage de Max
+
+| Commande | Rôle |
+| :-- | :-- |
+| `/max:hooks` | Résume les refus des garde-fous (`refus.log`) et signale les faux positifs probables. Lecture seule. |
+| `/max:doctor` | Vérifie les outils, l'authentification `gh` et les scripts des hooks. N'installe rien. |
+
 ## Fonctionnement
 
 ### Règles communes
@@ -157,7 +164,7 @@ Quand le dépôt ne dit rien, Max écrit commits, PR et issues en anglais, nomme
 
 ### Garde-fou git
 
-Un hook `PreToolUse` refuse `git push --force`, `git push -f` et tout push direct vers `main` ou `master`. `--force-with-lease` reste permis. Sans `python3`, le hook laisse tout passer.
+Un hook `PreToolUse` refuse `git push --force`, `git push -f`, `git push --mirror` et tout push direct vers `main` ou `master`. `--force-with-lease` reste permis. Il refuse aussi ce qui jette du travail : `git checkout -- <chemin>`, `git restore` sans `--staged`, `git stash drop`, `git reflog expire`. Sans `python3`, le hook laisse tout passer.
 
 ### Détection de la stack
 

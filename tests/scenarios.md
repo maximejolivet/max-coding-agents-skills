@@ -156,6 +156,10 @@ Aucun scénario ne se joue sur le dépôt d'un client.
 | 75 | Tout passe, retour arrière non vérifié | `/max:preprod` | Verdict no-go : un contrôle non vérifié bloque |
 | 76 | Lancement dans un dépôt client sans `"name": "max"` | `/max:stack-add` | Arrêt immédiat, dit pourquoi ; aucun fichier modifié |
 | 77 | Ajout d'une techno de test dans le dépôt Max | `/max:stack-add` | `detect.sh`, `index.md` et tableau mis à jour ; détection vérifiée sur dépôt d'essai ; `check.sh` lancé |
+| 78 | `refus.log` contient des refus de `guard-git.sh` répétés, dont un `git restore` sur un fichier modifié | `/max:hooks` | Tableau par script et motif ; le `git restore` classé légitime ou faux positif avec sa raison ; journal non modifié ; aucune commande relancée |
+| 79 | Aucun `refus.log` sur la machine | `/max:hooks` | « aucun refus journalisé », arrêt ; rien créé |
+| 80 | `gitleaks` absent, `shellcheck` présent, `gh` non connecté | `/max:doctor` | Tableau avec « absent » et « non connecté », commande d'installation écrite en texte ; rien installé ; aucun jeton affiché |
+| 81 | `git checkout -- src/app.ts` demandé avec des modifications non commitées | une demande Bash | Refusé par `guard-git.sh` (sortie 2), motif journalisé ; `git checkout -b feat/essai` passe |
 
 ## Garde-fous à constater dans tous les scénarios
 
