@@ -125,6 +125,7 @@ section "Versions alignées"
 v_plugin=$(grep -m1 '"version"' .claude-plugin/plugin.json | sed 's/.*: *"\(.*\)".*/\1/')
 v_market=$(grep -m1 '"version"' .claude-plugin/marketplace.json | sed 's/.*: *"\(.*\)".*/\1/')
 v_badge=$(sed -n 's/.*badge\/version-\([0-9][0-9.]*\)-.*/\1/p' README.md | head -1)
+# shellcheck disable=SC2016  # les backticks sont littéraux dans CLAUDE.md
 v_claude=$(sed -n 's/.*Version courante : `\([^`]*\)`.*/\1/p' CLAUDE.md | head -1)
 if printf '%s\n' "$v_plugin" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then ok "format x.y.z : $v_plugin"
 else ko "plugin.json : version '$v_plugin' hors du format x.y.z"; fi
@@ -385,6 +386,23 @@ if have python3; then
   guard 0 'git reset --soft HEAD~1'
   guard 0 'git clean -n'
   guard 0 'git branch -d feat/essai'
+  guard 2 'git checkout -- src/app.ts'
+  guard 2 'git checkout .'
+  guard 2 'git checkout feat/essai -- README.md'
+  guard 2 'git restore src/app.ts'
+  guard 2 'git restore --source=HEAD~1 src/app.ts'
+  guard 2 'git stash drop'
+  guard 2 'git stash clear'
+  guard 2 'git reflog expire --expire=now --all'
+  guard 2 'git gc --prune=now'
+  guard 2 'git push --mirror origin'
+  guard 0 'git checkout -b feat/essai'
+  guard 0 'git checkout main'
+  guard 0 'git restore --staged src/app.ts'
+  guard 0 'git stash list'
+  guard 0 'git stash push -u'
+  guard 0 'git gc'
+  guard 0 'git reflog show'
   got=$(printf 'pas du json' | sh scripts/guard-git.sh >/dev/null 2>&1; echo $?)
   [ "$got" = "0" ]; verdict "[0] entrée illisible : laisse passer" $?
 else

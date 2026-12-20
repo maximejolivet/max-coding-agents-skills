@@ -3,6 +3,10 @@
 # - git push --force / -f (--force-with-lease reste permis)
 # - push direct vers main ou master, y compris +main et HEAD:main
 # - git reset --hard, git clean -f, git branch -D, git tag -f
+# - travail non commité jeté : git checkout -- <chemin>, git checkout ., git restore <chemin>
+#   (git restore --staged reste permis)
+# - git stash drop / clear, git reflog expire, git gc --prune=now
+# - git push --mirror
 # - suppression de branche distante (git push --delete, git push origin :branche)
 # Lit le JSON de l'évènement sur stdin. Sans python3, analyse le JSON brut.
 # Sortie 2 = commande refusée, le message va sur stderr.
@@ -48,5 +52,21 @@ printf '%s' "$cmd" | grep -Eq 'git branch([^;&|]*) -D([[:space:]]|$)' &&
 
 printf '%s' "$cmd" | grep -Eq 'git tag([^;&|]*) -[a-zA-Z]*f' &&
   refuse "git tag -f refusé. Demander l'accord explicite de l'utilisateur, qui peut la lancer lui-même."
+
+printf '%s' "$cmd" | grep -Eq 'git checkout([^;&|]*)[[:space:]](--|\.)([[:space:]]|$)' &&
+  refuse "git checkout -- refusé : il jette le travail non commité. Demander l'accord explicite de l'utilisateur."
+
+printf '%s' "$cmd" | grep -Eq 'git restore([^;&|]*)' &&
+  ! printf '%s' "$cmd" | grep -Eq 'git restore([^;&|]*)--staged' &&
+  refuse "git restore refusé : il jette le travail non commité (--staged seul reste permis). Demander l'accord explicite de l'utilisateur."
+
+printf '%s' "$cmd" | grep -Eq 'git stash([^;&|]*) (drop|clear)([[:space:]]|$)' &&
+  refuse "git stash drop/clear refusé. Demander l'accord explicite de l'utilisateur, qui peut la lancer lui-même."
+
+printf '%s' "$cmd" | grep -Eq 'git reflog expire|git gc([^;&|]*)--prune=now' &&
+  refuse "purge du reflog ou des objets refusée (reflog expire, gc --prune=now). Demander l'accord explicite de l'utilisateur."
+
+printf '%s' "$cmd" | grep -Eq 'git push([^;&|]*) --mirror' &&
+  refuse "git push --mirror refusé : il réécrit toutes les branches distantes. Demander l'accord explicite de l'utilisateur."
 
 exit 0
