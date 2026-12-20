@@ -6,7 +6,7 @@ claude --plugin-dir ~/.claude/max-coding-agents-skills   # essayer les skills en
 /reload-plugins                                 # après chaque modification
 ```
 
-Ce dépôt est le plugin Claude Code `max` : l'environnement de développement de Maxime, développeur web full-stack qui travaille seul sur les dépôts GitHub de plusieurs clients. Aucun build. Version courante : `1.0.24`.
+Ce dépôt est le plugin Claude Code `max` : l'environnement de développement de Maxime, développeur web full-stack qui travaille seul sur les dépôts GitHub de plusieurs clients. Aucun build. Version courante : `1.0.25`.
 
 ## Structure
 
@@ -23,7 +23,7 @@ Manifestes : `.claude-plugin/marketplace.json` et `.claude-plugin/plugin.json`. 
 ## Règles de conception
 
 - Trois couches : le skill porte le déroulé, l'agent fait la lecture, la stack apporte le savoir de la techno. Une règle vit dans une seule couche ; les autres y renvoient.
-- Aucune techno en dur dans un skill transverse. Ajouter une techno : `stacks/detect.sh` et `stacks/<techno>/index.md`, rien d'autre.
+- Aucune techno en dur dans un skill transverse. Ajouter une techno : `stacks/detect.sh`, `stacks/<techno>/index.md` et une ligne dans le tableau de `stacks/detect.md`.
 - Les agents restent en lecture seule et n'en lancent aucun autre.
 - Prudence par défaut : PR en Draft, revue postée sur accord, cluster en lecture seule, aucun contrôle déclaré passé sans avoir tourné.
 - Les conventions du dépôt client priment sur les défauts de Max. Aucun nom de client, secret ni donnée réelle dans le dépôt.
