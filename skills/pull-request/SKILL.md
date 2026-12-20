@@ -13,7 +13,7 @@ Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." 
 2. Lancer `git status -sb` et `gh auth status`.
 3. Si `/max:review` vient de tourner : reprendre son verdict, ses contrôles exécutés et ses notes hors-scope, sans les recalculer.
 
-L'appel de ce skill vaut accord pour pousser la branche et créer la PR en Draft. Rien de plus.
+L'appel de ce skill ne vaut pas accord pour pousser la branche : demander l'accord à chaque push, puis créer la PR en Draft.
 
 ## Étapes
 
