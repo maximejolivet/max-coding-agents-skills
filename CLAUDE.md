@@ -18,7 +18,7 @@ Ce dépôt est le plugin Claude Code `max` : l'environnement de développement d
 | `references/regles.md` | Règles communes, lues par chaque skill avant sa première étape. |
 | `tests/check.sh`, `tests/scenarios.md` | Contrôle de cohérence et scénarios manuels. |
 
-Manifestes : `.claude-plugin/marketplace.json` et `.claude-plugin/plugin.json`. Garde-fou git : `hooks/hooks.json` et `scripts/guard-git.sh`.
+Manifestes : `.claude-plugin/marketplace.json` et `.claude-plugin/plugin.json`. Garde-fous : `hooks/hooks.json` et les scripts de `scripts/` (`guard-git.sh`, `guard-commit.sh`, `guard-install.sh`, `guard-write.sh`, `check-written.sh`, `session-status.sh`, `version-reminder.sh`).
 
 ## Règles de conception
 

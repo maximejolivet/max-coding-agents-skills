@@ -26,7 +26,7 @@ flowchart TD
     S -->|"détecte la stack"| D
     S -->|"charge le savoir"| T
 
-    H["hooks/hooks.json"] --> G["scripts/guard-git.sh<br/>bloque push --force<br/>et push direct sur main"]
+    H["hooks/hooks.json"] --> G["scripts/guard-*.sh<br/>bloque push --force, push direct sur main,<br/>commit signé IA ou avec secret, installs machine,<br/>écriture de .env"]
 
     C["tests/check.sh<br/>cohérence du dépôt"] -.->|"vérifie"| S
     C -.->|"vérifie"| A

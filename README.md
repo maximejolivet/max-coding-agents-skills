@@ -166,6 +166,8 @@ Quand le dépôt ne dit rien, Max écrit commits, PR et issues en anglais, nomme
 
 Un hook `PreToolUse` refuse `git push --force`, `git push -f`, `git push --mirror` et tout push direct vers `main` ou `master`. `--force-with-lease` reste permis. Il refuse aussi ce qui jette du travail : `git checkout -- <chemin>`, `git restore` sans `--staged`, `git stash drop`, `git reflog expire`. Sans `python3`, le hook laisse tout passer.
 
+Autres hooks : `guard-commit.sh` refuse une signature IA et un secret dans un commit, puis lance `tests/check.sh` dans ce dépôt ; `guard-install.sh` refuse les installations machine sans accord ; `guard-write.sh` refuse d'écrire `.env`, `*.pem`, `*.key` ; `check-written.sh` contrôle le fichier écrit ; `session-status.sh` et `version-reminder.sh` informent en début de session et à l'arrêt.
+
 ### Détection de la stack
 
 `stacks/detect.sh` lit le projet sans rien exécuter ni installer. Le skill charge ensuite les sections utiles de `stacks/<techno>/index.md`.
@@ -214,13 +216,19 @@ max-coding-agents-skills/
 │   ├── architecture.md            # schéma des trois couches : skills, agents, stacks
 │   └── skill-anatomy.md           # anatomie d'un skill (frontmatter, squelette, règles)
 ├── hooks/
-│   └── hooks.json                 # garde-fou git : enregistre scripts/guard-git.sh
+│   └── hooks.json                 # enregistre les hooks de scripts/ (git, commit, install, écriture, session, version)
 ├── references/
 │   ├── regles.md                  # règles communes, lues par chaque skill avant sa première étape
 │   ├── core-web-vitals-checklist.md # liste de contrôle Core Web Vitals
 │   └── rgaa-checklist.md          # liste de contrôle RGAA
 ├── scripts/
 │   ├── guard-git.sh               # hook : bloque git push --force et push direct vers main/master
+│   ├── guard-commit.sh            # hook : refuse signature IA et secrets dans un commit, lance check.sh
+│   ├── guard-install.sh           # hook : refuse les installations machine sans accord
+│   ├── guard-write.sh             # hook : refuse d'écrire .env, *.pem, *.key
+│   ├── check-written.sh           # hook PostToolUse : contrôle le fichier écrit
+│   ├── session-status.sh          # hook SessionStart : état de l'outillage
+│   ├── version-reminder.sh        # hook Stop : rappel d'incrément de version
 │   ├── reinstall-plugin.sh        # réinstalle le plugin en local
 │   └── update-plugin.sh           # met à jour le plugin depuis le marketplace GitHub, sans le désinstaller
 ├── skills/
@@ -258,6 +266,8 @@ max-coding-agents-skills/
 │   ├── seo/SKILL.md               # SEO technique d'un site web
 │   ├── onboarding/SKILL.md        # commandes vérifiées et fiche « travailler ici »
 │   ├── preprod/SKILL.md           # contrôle avant mise en production, sans déployer
+│   ├── hooks/SKILL.md             # résume refus.log, signale les faux positifs
+│   ├── doctor/SKILL.md            # vérifie outils, auth gh et scripts des hooks
 │   └── stack-add/SKILL.md         # ajoute une stack à la détection de Max
 ├── stacks/                        # règles de chaque techno, chargées à la demande
 │   ├── detect.md                  # procédure de détection et valeurs par défaut par langage
