@@ -11,7 +11,7 @@ argument-hint: "[dossier ou service]"
 Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." && pwd)`.
 
 1. Lire `<max>/references/regles.md`, une fois par session. La section 2 (confidentialité) s'applique à chaque ligne du rapport.
-2. Détecter la stack : suivre `<max>/stacks/DETECT.md`, nature **dev**.
+2. Détecter la stack : suivre `<max>/stacks/detect.md`, nature **dev**.
 3. Ne jamais ouvrir `.env`, `.env.local` ni un fichier de secrets. Vérifier seulement leur présence avec `ls -a`.
 
 ## Étapes

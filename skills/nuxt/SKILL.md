@@ -13,7 +13,7 @@ Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." 
 1. Lancer `sh "<max>/stacks/detect.sh"` : la ligne `framework	nuxt` doit sortir.
 2. Lire `<max>/references/regles.md`, une fois par session.
 3. Lire `<max>/skills/dev/SKILL.md` : ses préalables, ses étapes, ses points d'arrêt et ses limites s'appliquent en entier. Ses chemins `<max>/…` partent de la même racine.
-4. Lire `<max>/stacks/nuxt/INDEX.md`, sections `core` et `dev`, puis `<max>/stacks/vue/INDEX.md` (parent).
+4. Lire `<max>/stacks/nuxt/index.md`, sections `core` et `dev`, puis `<max>/stacks/vue/index.md` (parent).
 
 ## Étapes
 

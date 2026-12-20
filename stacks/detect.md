@@ -12,7 +12,7 @@ Le script lit le projet sans rien exécuter ni installer. Une ligne par constat 
 1. Lancer le script à la racine. Dans un monorepo (`apps/`, `packages/`, `services/`), le lancer sur chaque sous-dossier touché par la tâche.
 2. Annoncer la stack en une ligne : « Stack : Symfony 7 (PHP, composer, PHPUnit), Docker, GitHub Actions ».
 3. Retenir le runner : la première ligne `runner` (`make`, puis `docker compose`). Les commandes du projet passent par lui.
-4. Pour chaque ligne `resource` qui donne un chemin, lire `<max>/stacks/<id>/INDEX.md` : la section `## core`, plus celle de la nature du skill (tableau ci-dessous).
+4. Pour chaque ligne `resource` qui donne un chemin, lire `<max>/stacks/<id>/index.md` : la section `## core`, plus celle de la nature du skill (tableau ci-dessous).
 5. Pour une ligne `resource` à `aucune`, ou une section absente : appliquer le repli. Ne jamais lire une ressource absente.
 
 Règles de choix :
@@ -44,11 +44,11 @@ Règles de choix :
 | `test` | phpunit, pest, jest, vitest, playwright, cypress, pytest, go-test, rspec |
 | `tooling` | docker, kubernetes, github-actions, dependabot, pr-template, commitlint |
 | `runner` | make, docker compose |
-| `resource` | chemin de `stacks/<id>/INDEX.md`, ou `aucune` |
+| `resource` | chemin de `stacks/<id>/index.md`, ou `aucune` |
 
 ## Repli sans ressource
 
-Les stacks web courantes ont une ressource. Une stack logicielle (Go, Rust, Java, .NET, Python hors web) ou un framework sans dossier passe par ce repli.
+Les stacks web courantes ont une ressource. Une stack logicielle (Go, Rust, Ruby, .NET) ou un framework sans dossier passe par ce repli.
 
 1. Le dire : « pas de resource `<nature>` pour la stack `<id>` - règles génériques uniquement ».
 2. Partir de ce que le projet déclare : `scripts` de `composer.json` et `package.json`, cibles du `Makefile`, `pyproject.toml`, `.github/workflows/`.
@@ -59,11 +59,8 @@ Les stacks web courantes ont une ressource. Une stack logicielle (Go, Rust, Java
 | Langage | Tests | Lint et analyse | Audit des dépendances |
 | :-- | :-- | :-- | :-- |
 | PHP | `phpunit`, `pest` | `phpcs`, `php-cs-fixer`, `phpstan`, `psalm` | `composer audit --locked` |
-| Node / TS | `npm test` (jest, vitest), Playwright | `eslint`, `tsc --noEmit`, `prettier --check` | `npm audit`, `pnpm audit`, `yarn npm audit` |
-| Python | `pytest`, `python -m unittest` | `ruff`, `flake8`, `mypy` | `pip-audit` |
 | Go | `go test ./...` | `go vet`, `golangci-lint` | `govulncheck ./...` |
 | Ruby | `rspec`, `rails test` | `rubocop` | `bundler-audit` |
-| Java | `mvn test`, `gradle test` | `checkstyle`, `spotbugs` | OWASP `dependency-check` |
 | Rust | `cargo test` | `cargo clippy`, `cargo fmt --check` | `cargo audit` |
 | .NET | `dotnet test` | `dotnet format --verify-no-changes` | `dotnet list package --vulnerable` |
 
@@ -71,24 +68,21 @@ Les stacks web courantes ont une ressource. Une stack logicielle (Go, Rust, Java
 
 | Framework | Tests | Contrôles | Pièges |
 | :-- | :-- | :-- | :-- |
-| Drupal | PHPUnit du cœur (`web/core`), Behat | `phpcs --standard=Drupal,DrupalPractice`, `drush` | métadonnées de cache, `t()`, avis de sécurité (SA) hors packagist |
-| WordPress | PHPUnit (suite WP), `wp-env`, WP-CLI | `phpcs --standard=WordPress` | nonces, capacités, échappement, `$wpdb->prepare()` |
-| Angular | `ng test`, Cypress | `ng lint`, `tsc` | composants autonomes, désabonnements RxJS |
 | Rails | `rails test`, RSpec | `rubocop`, `brakeman` | N+1 Active Record, strong parameters |
-| Spring Boot | `mvn test`, `gradle test` | `checkstyle`, `spotbugs` | actuator exposé, profils |
 
 ## Ajouter une stack
 
-1. Ajouter la ligne `emit framework <id> …` dans `stacks/detect.sh`, et un `case` de parent si elle dérive d'un autre framework.
-2. Créer `stacks/<id>/INDEX.md` avec `## core` et les seules natures utiles.
+1. Ajouter la ligne `emit framework <id> …` (ou `emit language <id> …` pour un langage) dans `stacks/detect.sh`, et un `case` de parent si elle dérive d'un autre framework.
+2. Créer `stacks/<id>/index.md` avec `## core` et les seules natures utiles.
 3. Retirer sa ligne du tableau « Indices » ci-dessus : une seule source par techno.
 4. Lancer `sh tests/check.sh`. Aucun skill n'est modifié.
+   L'id suit la règle de nommage de `CONTRIBUTING.md`.
 
 Forme d'une ressource :
 
 | Forme | Contenu | Quand |
 | :-- | :-- | :-- |
-| 1 | Un `INDEX.md` avec les sections `## core`, `## dev`, `## review`, `## security`, `## test`, `## deploy` | Par défaut |
-| 2 | `INDEX.md` qui renvoie vers `CORE.md`, `DEV.md`, `REVIEW.md`, `SECURITY.md`, `TEST.md`, `DEPLOY.md` | Quand une section devient trop longue |
+| 1 | Un `index.md` avec les sections `## core`, `## dev`, `## review`, `## security`, `## test`, `## deploy` | Par défaut |
+| 2 | `index.md` qui renvoie vers `CORE.md`, `DEV.md`, `REVIEW.md`, `SECURITY.md`, `TEST.md`, `DEPLOY.md` | Quand une section devient trop longue |
 
 `## core` contient ce qui vaut pour toutes les natures et n'est écrit qu'une fois.

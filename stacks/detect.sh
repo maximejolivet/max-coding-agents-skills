@@ -13,9 +13,11 @@ root="${1:-.}"
 cd "$root" 2>/dev/null || { echo "dossier introuvable : $root" >&2; exit 1; }
 
 frameworks=""
+languages=""
 emit() {
   printf '%s\t%s\t%s\n' "$1" "$2" "$3"
   [ "$1" = framework ] && frameworks="$frameworks $2"
+  [ "$1" = language ] && languages="$languages $2"
 }
 # true si le fichier $1 existe et contient l'expression régulière $2
 has_dep() { [ -f "$1" ] && grep -qiE "$2" "$1" 2>/dev/null; }
@@ -111,8 +113,8 @@ for id in $frameworks; do
 done
 
 # --- Ressources de stack disponibles dans le plugin -------------------------
-# Pour chaque framework détecté, indique si stacks/<id>/INDEX.md existe.
-all_ids="$frameworks"
+# Pour chaque framework ou langage détecté, indique si stacks/<id>/index.md existe.
+all_ids="$frameworks $languages"
 for id in $frameworks; do
   case "$id" in nuxt) all_ids="$all_ids vue" ;; nextjs) all_ids="$all_ids react" ;; esac
 done
@@ -120,8 +122,8 @@ seen=""
 for id in $all_ids; do
   case " $seen " in *" $id "*) continue ;; esac
   seen="$seen $id"
-  if [ -f "$stacks_dir/$id/INDEX.md" ] && [ -s "$stacks_dir/$id/INDEX.md" ]; then
-    emit resource "$id" "$stacks_dir/$id/INDEX.md"
+  if [ -f "$stacks_dir/$id/index.md" ] && [ -s "$stacks_dir/$id/index.md" ]; then
+    emit resource "$id" "$stacks_dir/$id/index.md"
   else
     emit resource "$id" "aucune"
   fi

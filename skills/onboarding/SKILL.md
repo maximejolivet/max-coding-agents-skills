@@ -11,7 +11,7 @@ argument-hint: "[dépôt | dossier]"
 Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." && pwd)`.
 
 1. Lire `<max>/references/regles.md`, une fois par session.
-2. Détecter la stack : suivre `<max>/stacks/DETECT.md`, section `core`. Le runner fixe les commandes.
+2. Détecter la stack : suivre `<max>/stacks/detect.md`, section `core`. Le runner fixe les commandes.
 3. Lire `README.md`, `CONTRIBUTING.md`, `CLAUDE.md`, `docs/` et `.github/` s'ils existent.
 
 ## Étapes

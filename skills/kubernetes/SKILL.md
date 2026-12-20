@@ -19,7 +19,7 @@ Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." 
    ```
 
 3. Annoncer le contexte et le namespace visés avant toute commande `kubectl`.
-4. Détecter la stack : suivre `<max>/stacks/DETECT.md`, nature **deploy**.
+4. Détecter la stack : suivre `<max>/stacks/detect.md`, nature **deploy**.
 
 ## Étapes
 

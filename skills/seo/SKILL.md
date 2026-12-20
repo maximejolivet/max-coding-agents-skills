@@ -11,7 +11,7 @@ argument-hint: "[URL | dossier de pages]"
 Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." && pwd)`.
 
 1. Lire `<max>/references/regles.md`, une fois par session.
-2. Détecter la stack : suivre `<max>/stacks/DETECT.md`, nature **dev**. Le mode de rendu (SSR, SSG, SPA) se lit dans la config du framework.
+2. Détecter la stack : suivre `<max>/stacks/detect.md`, nature **dev**. Le mode de rendu (SSR, SSG, SPA) se lit dans la config du framework.
 3. Fixer le périmètre : domaine, liste bornée d'URLs (accueil, pages clés, une page par gabarit).
 
 ## Étapes

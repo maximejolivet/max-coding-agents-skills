@@ -22,19 +22,35 @@ Après le merge : `/max:switch delete`.
 
 | Tâche | Fichiers | À mettre à jour aussi |
 | :-- | :-- | :-- |
-| Nouveau skill | `skills/<nom>/SKILL.md` | README, `description` de `marketplace.json`, tableau des natures de `stacks/DETECT.md` s'il charge une stack, `tests/SCENARIOS.md` |
-| Nouvel agent | `agents/<nom>.md`, le skill qui le lance | `docs/agents.md`, README |
-| Nouvelle techno | `stacks/detect.sh`, `stacks/<techno>/INDEX.md` | Tableau « Indices » de `stacks/DETECT.md` ; aucun skill |
-| Règle commune à tous les skills | `references/regles.md` | `tests/SCENARIOS.md`, groupe A |
+| Nouveau skill | `skills/<nom>/SKILL.md` | README, `description` de `marketplace.json`, tableau des natures de `stacks/detect.md` s'il charge une stack, `tests/scenarios.md` |
+| Nouvel agent | `agents/<nom>.md`, le skill qui le lance | `docs/AGENTS.md`, README |
+| Nouvelle techno | `stacks/detect.sh`, `stacks/<techno>/index.md` | Tableau « Indices » de `stacks/detect.md` ; aucun skill |
+| Règle commune à tous les skills | `references/regles.md` | `tests/scenarios.md`, groupe A |
 | Nouvelle version | `/max:versioning` | Rien d'autre |
 
-Formats : [docs/skill-anatomy.md](docs/skill-anatomy.md) pour un skill, [docs/agents.md](docs/agents.md) pour un agent, [stacks/DETECT.md](stacks/DETECT.md) pour une stack.
+Formats : [docs/skill-anatomy.md](docs/skill-anatomy.md) pour un skill, [docs/AGENTS.md](docs/AGENTS.md) pour un agent, [stacks/detect.md](stacks/detect.md) pour une stack.
+
+## Nommage
+
+| Élément | Forme | Exemple |
+| :-- | :-- | :-- |
+| Skill | Dossier en minuscules, nom court en anglais, commande `/max:<nom>` | `pr-review` |
+| Agent | Fichier en minuscules, suffixe de rôle : `-reviewer` relit un diff, `-auditor` audite un domaine, `-surveyor` explore le code. Aucun n'écrit. | `docs-auditor` |
+| Stack | Id = nom officiel en minuscules, sans point ni espace ; tiret seulement si le nom en contient un | `nextjs`, `spring-boot` |
+| Document | Minuscules, kebab-case | `docs/skill-anatomy.md`, `stacks/detect.md`, `stacks/vue/index.md` |
+| Fichier racine ou nom imposé | Majuscules | `README.md`, `LICENSE`, `CONTRIBUTING.md`, `CLAUDE.md`, `SKILL.md`, `docs/AGENTS.md` |
+| Code, script, configuration | Minuscules, kebab-case | `stacks/detect.sh`, `scripts/guard-git.sh` |
+| Libellé visible (section, label, nom de workflow) | Français | label `historique` |
+
+Les identifiants (fichiers, skills, agents, stacks) sont en anglais. Exceptions : `docs/AGENTS.md` garde ses majuscules, comme le nom de la convention agents.md. Les agents restent en minuscules, car le nom du fichier est l'identifiant `max:<nom>`.
+
+Une skill et une stack peuvent porter le même nom (`nuxt`, `react`, `symfony`) : ce sont deux objets sans lien.
 
 ## Vérifier
 
 - `sh tests/check.sh` : frontmatter, références, versions, détection de stack. Il tourne aussi en CI à chaque PR.
-- `tests/SCENARIOS.md` : à rejouer dans une vraie session quand le comportement d'un skill ou d'un agent change. `check.sh` ne voit pas ce qu'un skill fait.
-- L'agent `max:docs-updater`, sur demande : écarts entre la documentation et le dépôt.
+- `tests/scenarios.md` : à rejouer dans une vraie session quand le comportement d'un skill ou d'un agent change. `check.sh` ne voit pas ce qu'un skill fait.
+- L'agent `max:docs-auditor`, sur demande : écarts entre la documentation et le dépôt.
 
 ## Erreurs courantes
 

@@ -11,7 +11,7 @@ argument-hint: "[paquet | lot | 'tout']"
 Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." && pwd)`.
 
 1. Lire `<max>/references/regles.md`, une fois par session. Elle donne la branche par défaut.
-2. Détecter la stack : suivre `<max>/stacks/DETECT.md`, nature **dev**. Le runner donne les commandes de test et de lint.
+2. Détecter la stack : suivre `<max>/stacks/detect.md`, nature **dev**. Le runner donne les commandes de test et de lint.
 3. Relever le gestionnaire et le lockfile (`package-lock.json`, `composer.lock`, `poetry.lock`, `go.sum`, `Cargo.lock`…).
 
 ## Étapes

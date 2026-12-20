@@ -11,7 +11,7 @@ argument-hint: "[chemin | 'historique']"
 Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." && pwd)`.
 
 1. Lire `<max>/references/regles.md`, une fois par session. La section 2 (confidentialité) gouverne tout le rapport.
-2. Détecter la stack : suivre `<max>/stacks/DETECT.md`, nature **security**.
+2. Détecter la stack : suivre `<max>/stacks/detect.md`, nature **security**.
 3. Relever les outils : `command -v gitleaks trufflehog`. Un outil absent se note « (indispo) » ; rien n'est installé sans accord.
 
 ## Étapes

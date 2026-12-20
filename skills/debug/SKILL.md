@@ -11,7 +11,7 @@ argument-hint: "[symptôme, message d'erreur ou numéro d'issue]"
 Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." && pwd)`.
 
 1. Lire `<max>/references/regles.md`, une fois par session.
-2. Détecter la stack : suivre `<max>/stacks/DETECT.md`, nature **dev**.
+2. Détecter la stack : suivre `<max>/stacks/detect.md`, nature **dev**.
 3. Réunir le symptôme : comportement observé et attendu, message et trace complets, versions, fréquence, issue liée (`gh issue view <n>`). Demander la pièce qui manque.
 
 ## Étapes

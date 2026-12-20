@@ -17,7 +17,7 @@ Racine de Max, notée `<max>` : lancer `(cd -P "<dossier de ce SKILL.md>/../.." 
    ls .github/workflows/*.y*ml 2>/dev/null
    ```
 
-3. Détecter la stack : suivre `<max>/stacks/DETECT.md`, nature **deploy**.
+3. Détecter la stack : suivre `<max>/stacks/detect.md`, nature **deploy**.
 4. Dire en une phrase ce qui existe et ce qui va changer.
 
 ## Étapes

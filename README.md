@@ -11,7 +11,7 @@
 **Des skills spécialisés pour agents de code IA : développer, relire, tester, livrer et sécuriser une application, de la première ligne de code à la production.**
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
-[![Version](https://img.shields.io/badge/version-1.0.24-lightgrey)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.0.26-lightgrey)](.claude-plugin/plugin.json)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 [![Check](https://img.shields.io/github/actions/workflow/status/maximejolivet/max-coding-agents-skills/check.yml?label=check)](https://github.com/maximejolivet/max-coding-agents-skills/actions/workflows/check.yml)
 [![Dernier commit](https://img.shields.io/github/last-commit/maximejolivet/max-coding-agents-skills)](https://github.com/maximejolivet/max-coding-agents-skills/commits/main)
@@ -29,7 +29,7 @@
 
 ## À propos
 
-Max est un plugin [Claude Code](https://claude.com/claude-code) pour les projets hébergés sur GitHub. Il réunit 35 skills, 9 sous-agents en lecture seule et les règles de 7 technos.
+Max est un plugin [Claude Code](https://claude.com/claude-code) pour les projets hébergés sur GitHub. Il réunit 37 skills, 9 sous-agents en lecture seule et les règles de 17 technos.
 
 - **Un cycle complet.** Chaque étape a son skill et renvoie vers la suivante, du développement à la pull request.
 - **Adapté au projet.** Max détecte la stack et applique les conventions du dépôt avant ses propres défauts.
@@ -143,6 +143,13 @@ Max est conçu pour Claude Code et n'a pas encore été validé sur Codex :
 | `/max:agent-workflow` | Conçoit un workflow agentique : découpage, orchestration, vérification, garde-fous. |
 | `/max:preprod` | Contrôle la mise en production (CI, tests, migrations, variables, retour arrière) et rend go ou no-go. Ne déploie rien. |
 
+### Outillage de Max
+
+| Commande | Rôle |
+| :-- | :-- |
+| `/max:hooks` | Résume les refus des garde-fous (`refus.log`) et signale les faux positifs probables. Lecture seule. |
+| `/max:doctor` | Vérifie les outils, l'authentification `gh` et les scripts des hooks. N'installe rien. |
+
 ## Fonctionnement
 
 ### Règles communes
@@ -157,13 +164,13 @@ Quand le dépôt ne dit rien, Max écrit commits, PR et issues en anglais, nomme
 
 ### Garde-fou git
 
-Un hook `PreToolUse` refuse `git push --force`, `git push -f` et tout push direct vers `main` ou `master`. `--force-with-lease` reste permis. Sans `python3`, le hook laisse tout passer.
+Un hook `PreToolUse` refuse `git push --force`, `git push -f`, `git push --mirror` et tout push direct vers `main` ou `master`. `--force-with-lease` reste permis. Il refuse aussi ce qui jette du travail : `git checkout -- <chemin>`, `git restore` sans `--staged`, `git stash drop`, `git reflog expire`. Sans `python3`, le hook laisse tout passer.
 
 ### Détection de la stack
 
-`stacks/detect.sh` lit le projet sans rien exécuter ni installer. Le skill charge ensuite les sections utiles de `stacks/<techno>/INDEX.md`.
+`stacks/detect.sh` lit le projet sans rien exécuter ni installer. Le skill charge ensuite les sections utiles de `stacks/<techno>/index.md`.
 
-Symfony, Laravel, Django, Nuxt, Vue, React et Next.js ont leurs règles. Une autre stack passe par les valeurs par défaut de son langage. La procédure est dans [`stacks/DETECT.md`](stacks/DETECT.md).
+Symfony, Laravel, Django, Nuxt, Vue, React, Next.js, Angular, Drupal, WordPress, FastAPI, NestJS, Express, Spring Boot, ainsi que Python, Java et Node.js ont leurs règles. Une autre stack passe par les valeurs par défaut de son langage. La procédure est dans [`stacks/detect.md`](stacks/detect.md).
 
 ### Sous-agents
 
@@ -177,7 +184,7 @@ Symfony, Laravel, Django, Nuxt, Vue, React et Next.js ont leurs règles. Une aut
 | `docker-auditor` | `/max:security`, si Docker est présent | Images, privilèges, secrets, ports. |
 | `actions-auditor` | `/max:security`, si des workflows existent | Épinglage, permissions, déclencheurs, injections. |
 | `codebase-surveyor` | `/max:dev`, `/max:debug`, `/max:maintenance`, `/max:refactor`, `/max:perf`, `/max:explain` | Exploration d'un gros projet. |
-| `docs-updater` | Sur demande, dans ce dépôt | Écarts entre la documentation et le code. |
+| `docs-auditor` | Sur demande, dans ce dépôt | Écarts entre la documentation et le code. |
 
 ## Structure du dépôt
 
@@ -188,7 +195,9 @@ max-coding-agents-skills/
 │   └── plugin.json                # manifeste du plugin (nom, version)
 ├── .github/
 │   ├── pull_request_template.md   # modèle de description des pull requests
-│   └── workflows/check.yml        # lance tests/check.sh à chaque PR
+│   └── workflows/
+│       ├── check.yml              # lance tests/check.sh à chaque PR
+│       └── history.yml         # ouvre une issue d'historique à chaque PR fusionnée
 ├── agents/                        # sous-agents en lecture seule
 │   ├── correctness-reviewer.md    # /max:review : bugs, cause racine, cas limites
 │   ├── security-reviewer.md       # /max:review : failles applicatives dans le diff
@@ -198,10 +207,11 @@ max-coding-agents-skills/
 │   ├── docker-auditor.md          # /max:security : images, privilèges, secrets, ports
 │   ├── actions-auditor.md         # /max:security : workflows GitHub Actions
 │   ├── codebase-surveyor.md       # dev, debug, maintenance, refactor, perf, explain : exploration d'un gros projet
-│   └── docs-updater.md            # sur demande : écarts entre la documentation et le code
+│   └── docs-auditor.md            # sur demande : écarts entre la documentation et le code
 ├── commands/                      # vide pour l'instant
 ├── docs/
-│   ├── agents.md                  # les sous-agents, quand et comment ils sont lancés
+│   ├── AGENTS.md                  # les sous-agents, quand et comment ils sont lancés
+│   ├── architecture.md            # schéma des trois couches : skills, agents, stacks
 │   └── skill-anatomy.md           # anatomie d'un skill (frontmatter, squelette, règles)
 ├── hooks/
 │   └── hooks.json                 # garde-fou git : enregistre scripts/guard-git.sh
@@ -211,7 +221,8 @@ max-coding-agents-skills/
 │   └── rgaa-checklist.md          # liste de contrôle RGAA
 ├── scripts/
 │   ├── guard-git.sh               # hook : bloque git push --force et push direct vers main/master
-│   └── reinstall-plugin.sh        # réinstalle le plugin en local
+│   ├── reinstall-plugin.sh        # réinstalle le plugin en local
+│   └── update-plugin.sh           # met à jour le plugin depuis le marketplace GitHub, sans le désinstaller
 ├── skills/
 │   ├── dev/SKILL.md               # développement dans la stack détectée
 │   ├── symfony/SKILL.md           # développement Symfony
@@ -249,18 +260,28 @@ max-coding-agents-skills/
 │   ├── preprod/SKILL.md           # contrôle avant mise en production, sans déployer
 │   └── stack-add/SKILL.md         # ajoute une stack à la détection de Max
 ├── stacks/                        # règles de chaque techno, chargées à la demande
-│   ├── DETECT.md                  # procédure de détection et valeurs par défaut par langage
+│   ├── detect.md                  # procédure de détection et valeurs par défaut par langage
 │   ├── detect.sh                  # script de détection (lecture seule)
-│   ├── django/INDEX.md
-│   ├── laravel/INDEX.md
-│   ├── nextjs/INDEX.md
-│   ├── nuxt/INDEX.md
-│   ├── react/INDEX.md
-│   ├── symfony/INDEX.md
-│   └── vue/INDEX.md
+│   ├── angular/index.md
+│   ├── django/index.md
+│   ├── drupal/index.md
+│   ├── express/index.md
+│   ├── fastapi/index.md
+│   ├── java/index.md
+│   ├── laravel/index.md
+│   ├── nestjs/index.md
+│   ├── nextjs/index.md
+│   ├── node/index.md
+│   ├── nuxt/index.md
+│   ├── python/index.md
+│   ├── react/index.md
+│   ├── spring-boot/index.md
+│   ├── symfony/index.md
+│   ├── vue/index.md
+│   └── wordpress/index.md
 ├── tests/
 │   ├── check.sh                   # contrôle de cohérence du plugin
-│   └── SCENARIOS.md               # scénarios de vérification manuelle
+│   └── scenarios.md               # scénarios de vérification manuelle
 ├── CLAUDE.md                      # instructions du dépôt pour Claude Code
 ├── CONTRIBUTING.md                # flux de contribution, fichiers à modifier et vérifications
 ├── LICENSE
@@ -274,8 +295,8 @@ Lance `sh tests/check.sh` avant chaque commit. Le script tourne aussi en CI à c
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) : flux de contribution et fichiers à modifier.
 - [Anatomie d'un skill](docs/skill-anatomy.md) : format et règles d'écriture.
-- [Sous-agents](docs/agents.md) : format et usages d'un agent.
-- [Scénarios manuels](tests/SCENARIOS.md) : à rejouer quand le comportement d'un skill change.
+- [Sous-agents](docs/AGENTS.md) : format et usages d'un agent.
+- [Scénarios manuels](tests/scenarios.md) : à rejouer quand le comportement d'un skill change.
 
 ## Licence
 
