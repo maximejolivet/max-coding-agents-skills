@@ -96,65 +96,65 @@ Max est conçu pour Claude Code et n'a pas encore été validé sur Codex :
 
 ### Développer
 
-| Commande | Rôle |
-| :-- | :-- |
-| `/max:dev` | Développe dans la stack détectée, quelle qu'elle soit, puis renvoie vers la revue. |
-| `/max:symfony` | Développe en Symfony (6.4, 7.x, 8.x). |
-| `/max:nuxt` | Développe en Nuxt (3 et 4). |
-| `/max:react` | Développe en React (18 et 19). |
-| `/max:debug` | Trouve la cause racine d'un bug : reproduction, hypothèses, bisect, test de non-régression. |
+| Commande           | Rôle                                                                                           |
+| :----------------- | :--------------------------------------------------------------------------------------------- |
+| `/max:dev`         | Développe dans la stack détectée, quelle qu'elle soit, puis renvoie vers la revue.             |
+| `/max:symfony`     | Développe en Symfony (6.4, 7.x, 8.x).                                                          |
+| `/max:nuxt`        | Développe en Nuxt (3 et 4).                                                                    |
+| `/max:react`       | Développe en React (18 et 19).                                                                 |
+| `/max:debug`       | Trouve la cause racine d'un bug : reproduction, hypothèses, bisect, test de non-régression.    |
 | `/max:maintenance` | Qualifie une demande corrective ou évolutive, cadre l'intervention et prépare le compte rendu. |
-| `/max:refactor` | Refactorise ou migre par lots annulables, vérifiés un à un. |
-| `/max:migrate-db` | Conçoit une migration de base réversible, sans verrou long, avec un plan de retour. |
-| `/max:explain` | Explique un dépôt inconnu en lecture seule : carte, flux, commandes, zones à risque. |
-| `/max:onboarding` | Vérifie les commandes de la documentation et rédige une fiche « travailler ici ». |
-| `/max:stack-add` | Ajoute une stack à la détection de Max. Ne vaut que dans ce dépôt. |
+| `/max:refactor`    | Refactorise ou migre par lots annulables, vérifiés un à un.                                    |
+| `/max:migrate-db`  | Conçoit une migration de base réversible, sans verrou long, avec un plan de retour.            |
+| `/max:explain`     | Explique un dépôt inconnu en lecture seule : carte, flux, commandes, zones à risque.           |
+| `/max:onboarding`  | Vérifie les commandes de la documentation et rédige une fiche « travailler ici ».              |
+| `/max:stack-add`   | Ajoute une stack à la détection de Max. Ne vaut que dans ce dépôt.                             |
 
 ### Vérifier
 
-| Commande | Rôle |
-| :-- | :-- |
-| `/max:review` | Relit un changement avant le merge et donne le correctif exact de chaque constat. |
-| `/max:pr-review` | Relit la PR de quelqu'un d'autre et prépare la revue, postée sur accord. |
-| `/max:test` | Écrit, lance et diagnostique les tests, avec un mode TDD ou BDD sur demande. |
-| `/max:security` | Audite les dépendances, Docker et GitHub Actions, classés selon le risque réel. |
-| `/max:perf` | Optimise en mesurant : vrai goulot, un changement à la fois, gain chiffré. |
-| `/max:a11y` | Audite et corrige l'accessibilité selon le RGAA et les WCAG. |
-| `/max:seo` | Audite le SEO technique (balises, rendu, robots, sitemap, données structurées) et corrige sur branche. |
-| `/max:secrets` | Cherche des secrets dans l'arbre et l'historique git, sans jamais afficher leur valeur. |
-| `/max:env` | Compare les variables lues dans le code avec celles déclarées, sans afficher de valeur. |
-| `/max:deps` | Met à jour les dépendances par lots de risque croissant, une PR en Draft par lot. |
+| Commande         | Rôle                                                                                                   |
+| :--------------- | :----------------------------------------------------------------------------------------------------- |
+| `/max:review`    | Relit un changement avant le merge et donne le correctif exact de chaque constat.                      |
+| `/max:pr-review` | Relit la PR de quelqu'un d'autre et prépare la revue, postée sur accord.                               |
+| `/max:test`      | Écrit, lance et diagnostique les tests, avec un mode TDD ou BDD sur demande.                           |
+| `/max:security`  | Audite les dépendances, Docker et GitHub Actions, classés selon le risque réel.                        |
+| `/max:perf`      | Optimise en mesurant : vrai goulot, un changement à la fois, gain chiffré.                             |
+| `/max:a11y`      | Audite et corrige l'accessibilité selon le RGAA et les WCAG.                                           |
+| `/max:seo`       | Audite le SEO technique (balises, rendu, robots, sitemap, données structurées) et corrige sur branche. |
+| `/max:secrets`   | Cherche des secrets dans l'arbre et l'historique git, sans jamais afficher leur valeur.                |
+| `/max:env`       | Compare les variables lues dans le code avec celles déclarées, sans afficher de valeur.                |
+| `/max:deps`      | Met à jour les dépendances par lots de risque croissant, une PR en Draft par lot.                      |
 
 ### Git et GitHub
 
-| Commande | Rôle |
-| :-- | :-- |
-| `/max:switch` | Bascule, crée, supprime ou nettoie une branche sans perdre de travail. |
-| `/max:commit` | Écrit le message dans la convention du dépôt, sinon au format sémantique. |
-| `/max:pull-request` | Ouvre une PR en Draft liée à l'issue. |
-| `/max:rebase` | Met une branche à jour avec sauvegarde, `--force-with-lease` sur accord. |
-| `/max:issue` | Rédige ou découpe une issue aux critères vérifiables, créée sur accord. |
-| `/max:release` | Choisit la version d'après les commits, écrit les notes, tague et publie sur accord. |
-| `/max:hotfix` | Corrige en urgence la version déployée, test d'abord, puis backport. |
-| `/max:changelog` | Tient le `CHANGELOG.md` à jour depuis la dernière version taguée, sans doublon. |
-| `/max:versioning` | Monte la version de ce plugin. Ne vaut que dans ce dépôt. |
+| Commande            | Rôle                                                                                 |
+| :------------------ | :----------------------------------------------------------------------------------- |
+| `/max:switch`       | Bascule, crée, supprime ou nettoie une branche sans perdre de travail.               |
+| `/max:commit`       | Écrit le message dans la convention du dépôt, sinon au format sémantique.            |
+| `/max:pull-request` | Ouvre une PR en Draft liée à l'issue.                                                |
+| `/max:rebase`       | Met une branche à jour avec sauvegarde, `--force-with-lease` sur accord.             |
+| `/max:issue`        | Rédige ou découpe une issue aux critères vérifiables, créée sur accord.              |
+| `/max:release`      | Choisit la version d'après les commits, écrit les notes, tague et publie sur accord. |
+| `/max:hotfix`       | Corrige en urgence la version déployée, test d'abord, puis backport.                 |
+| `/max:changelog`    | Tient le `CHANGELOG.md` à jour depuis la dernière version taguée, sans doublon.      |
+| `/max:versioning`   | Monte la version de ce plugin. Ne vaut que dans ce dépôt.                            |
 
 ### Infrastructure et workflows
 
-| Commande | Rôle |
-| :-- | :-- |
-| `/max:docker` | Écrit et relit Dockerfile, Compose et Makefile. |
-| `/max:kubernetes` | Écrit et débogue manifestes, Kustomize et Helm, en lecture seule sur le cluster par défaut. |
-| `/max:ci` | Écrit, accélère et débogue les workflows GitHub Actions. |
-| `/max:agent-workflow` | Conçoit un workflow agentique : découpage, orchestration, vérification, garde-fous. |
-| `/max:preprod` | Contrôle la mise en production (CI, tests, migrations, variables, retour arrière) et rend go ou no-go. Ne déploie rien. |
+| Commande              | Rôle                                                                                                                    |
+| :-------------------- | :---------------------------------------------------------------------------------------------------------------------- |
+| `/max:docker`         | Écrit et relit Dockerfile, Compose et Makefile.                                                                         |
+| `/max:kubernetes`     | Écrit et débogue manifestes, Kustomize et Helm, en lecture seule sur le cluster par défaut.                             |
+| `/max:ci`             | Écrit, accélère et débogue les workflows GitHub Actions.                                                                |
+| `/max:agent-workflow` | Conçoit un workflow agentique : découpage, orchestration, vérification, garde-fous.                                     |
+| `/max:preprod`        | Contrôle la mise en production (CI, tests, migrations, variables, retour arrière) et rend go ou no-go. Ne déploie rien. |
 
 ### Outillage de Max
 
-| Commande | Rôle |
-| :-- | :-- |
-| `/max:hooks` | Résume les refus des garde-fous (`refus.log`) et signale les faux positifs probables. Lecture seule. |
-| `/max:doctor` | Vérifie les outils, l'authentification `gh` et les scripts des hooks. N'installe rien. |
+| Commande      | Rôle                                                                                                 |
+| :------------ | :--------------------------------------------------------------------------------------------------- |
+| `/max:hooks`  | Résume les refus des garde-fous (`refus.log`) et signale les faux positifs probables. Lecture seule. |
+| `/max:doctor` | Vérifie les outils, l'authentification `gh` et les scripts des hooks. N'installe rien.               |
 
 ## Fonctionnement
 
@@ -182,17 +182,17 @@ Symfony, Laravel, Django, Nuxt, Vue, React, Next.js, Angular, Drupal, WordPress,
 
 ### Sous-agents
 
-| Agent | Lancé par | Angle |
-| :-- | :-- | :-- |
-| `correctness-reviewer` | `/max:review` | Demande couverte, cause racine, cas limites, régressions. |
-| `security-reviewer` | `/max:review` | Failles applicatives dans le diff. |
-| `standards-reviewer` | `/max:review` | Standards, performance, couverture de tests. |
-| `frontend-reviewer` | `/max:review`, si le diff touche du front | Hydratation, réactivité, accessibilité, poids du paquet, SEO. |
-| `dependencies-auditor` | `/max:security`, `/max:deps` | Vulnérabilités connues des dépendances. |
-| `docker-auditor` | `/max:security`, si Docker est présent | Images, privilèges, secrets, ports. |
-| `actions-auditor` | `/max:security`, si des workflows existent | Épinglage, permissions, déclencheurs, injections. |
-| `codebase-surveyor` | `/max:dev`, `/max:debug`, `/max:maintenance`, `/max:refactor`, `/max:perf`, `/max:explain` | Exploration d'un gros projet. |
-| `docs-auditor` | Sur demande, dans ce dépôt | Écarts entre la documentation et le code. |
+| Agent                  | Lancé par                                                                                  | Angle                                                         |
+| :--------------------- | :----------------------------------------------------------------------------------------- | :------------------------------------------------------------ |
+| `correctness-reviewer` | `/max:review`                                                                              | Demande couverte, cause racine, cas limites, régressions.     |
+| `security-reviewer`    | `/max:review`                                                                              | Failles applicatives dans le diff.                            |
+| `standards-reviewer`   | `/max:review`                                                                              | Standards, performance, couverture de tests.                  |
+| `frontend-reviewer`    | `/max:review`, si le diff touche du front                                                  | Hydratation, réactivité, accessibilité, poids du paquet, SEO. |
+| `dependencies-auditor` | `/max:security`, `/max:deps`                                                               | Vulnérabilités connues des dépendances.                       |
+| `docker-auditor`       | `/max:security`, si Docker est présent                                                     | Images, privilèges, secrets, ports.                           |
+| `actions-auditor`      | `/max:security`, si des workflows existent                                                 | Épinglage, permissions, déclencheurs, injections.             |
+| `codebase-surveyor`    | `/max:dev`, `/max:debug`, `/max:maintenance`, `/max:refactor`, `/max:perf`, `/max:explain` | Exploration d'un gros projet.                                 |
+| `docs-auditor`         | Sur demande, dans ce dépôt                                                                 | Écarts entre la documentation et le code.                     |
 
 ## Structure du dépôt
 
