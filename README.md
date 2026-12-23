@@ -11,7 +11,7 @@
 **Des skills spécialisés pour agents de code IA : développer, relire, tester, livrer et sécuriser une application, de la première ligne de code à la production.**
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
-[![Version](https://img.shields.io/badge/version-1.0.27-lightgrey)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-1.0.28-lightgrey)](.claude-plugin/plugin.json)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 [![Check](https://img.shields.io/github/actions/workflow/status/maximejolivet/max-coding-agents-skills/check.yml?label=check)](https://github.com/maximejolivet/max-coding-agents-skills/actions/workflows/check.yml)
 [![Dernier commit](https://img.shields.io/github/last-commit/maximejolivet/max-coding-agents-skills)](https://github.com/maximejolivet/max-coding-agents-skills/commits/main)
@@ -29,7 +29,7 @@
 
 ## À propos
 
-Max est un plugin [Claude Code](https://claude.com/claude-code) pour les projets hébergés sur GitHub. Il réunit 37 skills, 9 sous-agents en lecture seule et les règles de 17 technos.
+Max est un plugin [Claude Code](https://claude.com/claude-code) pour les projets hébergés sur GitHub. Il réunit 38 skills, 9 sous-agents en lecture seule et les règles de 17 technos.
 
 - **Un cycle complet.** Chaque étape a son skill et renvoie vers la suivante, du développement à la pull request.
 - **Adapté au projet.** Max détecte la stack et applique les conventions du dépôt avant ses propres défauts.
@@ -39,7 +39,7 @@ Max est un plugin [Claude Code](https://claude.com/claude-code) pour les projets
 
 <div align="center">
 
-<img src="docs/architecture.svg" alt="Vue d'ensemble du plugin Max v1.0.27 : Claude Code charge les skills, les sous-agents et les hooks ; les skills détectent la stack ; tests/check.sh vérifie le dépôt" width="900">
+<img src="docs/architecture.svg" alt="Vue d'ensemble du plugin Max v1.0.28 : Claude Code charge les skills, les sous-agents et les hooks ; les skills détectent la stack ; tests/check.sh vérifie le dépôt" width="900">
 
 </div>
 
@@ -102,6 +102,7 @@ Max est conçu pour Claude Code et n'a pas encore été validé sur Codex :
 | `/max:symfony`     | Développe en Symfony (6.4, 7.x, 8.x).                                                          |
 | `/max:nuxt`        | Développe en Nuxt (3 et 4).                                                                    |
 | `/max:react`       | Développe en React (18 et 19).                                                                 |
+| `/max:php`         | Route une tâche PHP ou Symfony vers le bon des 22 sous-skills de `skills/php/`.                 |
 | `/max:debug`       | Trouve la cause racine d'un bug : reproduction, hypothèses, bisect, test de non-régression.    |
 | `/max:maintenance` | Qualifie une demande corrective ou évolutive, cadre l'intervention et prépare le compte rendu. |
 | `/max:refactor`    | Refactorise ou migre par lots annulables, vérifiés un à un.                                    |
@@ -240,6 +241,7 @@ max-coding-agents-skills/
 ├── skills/
 │   ├── dev/SKILL.md               # développement dans la stack détectée
 │   ├── symfony/SKILL.md           # développement Symfony
+│   ├── php/SKILL.md               # routeur des 22 sous-skills PHP et Symfony (skills/php/<nom>/)
 │   ├── nuxt/SKILL.md              # développement Nuxt
 │   ├── react/SKILL.md             # développement React
 │   ├── debug/SKILL.md             # débogage par la cause racine
