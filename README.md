@@ -2,19 +2,20 @@
 
 
 <a href="https://github.com/maximejolivet"><img src="https://wsrv.nl/?url=github.com/maximejolivet.png&w=160&h=160&fit=cover&mask=circle" alt="maximejolivet" width="80" height="80" align="middle"></a>
-&nbsp;&nbsp;<img src="https://www.maxime.bzh/logo-max-ia-plugin.png" alt="Logo Max" height="80" align="middle">
+&nbsp;&nbsp;<img src="https://www.maxime.bzh/logo-max-ia-plugin.png" alt="Max logo" height="80" align="middle">
 
 <br>
 
 # Max
 
-**Des skills spécialisés pour agents de code IA : développer, relire, tester, livrer et sécuriser une application, de la première ligne de code à la production.**
+**Specialised skills for AI coding agents: build, review, test, ship and secure an application, from the first line of code to production.**
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+[![Listed on ClaudePluginHub](https://www.claudepluginhub.com/badge/maximejolivet-max)](https://www.claudepluginhub.com/plugins/maximejolivet-max?ref=badge)
 [![Version](https://img.shields.io/badge/version-1.0.28-lightgrey)](.claude-plugin/plugin.json)
 [![Licence MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 [![Check](https://img.shields.io/github/actions/workflow/status/maximejolivet/max-coding-agents-skills/check.yml?label=check)](https://github.com/maximejolivet/max-coding-agents-skills/actions/workflows/check.yml)
-[![Dernier commit](https://img.shields.io/github/last-commit/maximejolivet/max-coding-agents-skills)](https://github.com/maximejolivet/max-coding-agents-skills/commits/main)
+[![Last commit](https://img.shields.io/github/last-commit/maximejolivet/max-coding-agents-skills)](https://github.com/maximejolivet/max-coding-agents-skills/commits/main)
 [![Stars](https://img.shields.io/github/stars/maximejolivet/max-coding-agents-skills?style=flat)](https://github.com/maximejolivet/max-coding-agents-skills/stargazers)
 
 ![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)
@@ -24,6 +25,342 @@
 ![Symfony](https://img.shields.io/badge/Symfony-000000?logo=symfony&logoColor=white)
 ![Nuxt](https://img.shields.io/badge/Nuxt-00DC82?logo=nuxt&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
+
+</div>
+
+# English
+
+## About
+
+Max is a [Claude Code](https://claude.com/claude-code) plugin for projects hosted on GitHub. It bundles 38 skills, 9 read-only sub-agents and the rules of 17 technologies.
+
+- **A complete cycle.** Each step has its own skill and hands over to the next, from development to the pull request.
+- **Fits the project.** Max detects the stack and applies the repository's conventions before its own defaults.
+- **Parallel reviews.** On a large diff, sub-agents review correctness, security, standards and the front end.
+- **Cautious by default.** Pull requests open as Drafts, reviews are posted only with approval, the cluster stays read-only.
+- **Verified.** No check is declared as passed unless it actually ran.
+
+<div align="center">
+
+<img src="docs/architecture.svg" alt="Overview of the Max v1.0.28 plugin: Claude Code loads the skills, sub-agents and hooks; the skills detect the stack; tests/check.sh verifies the repository" width="900">
+
+</div>
+
+## Install
+
+Install the [`gh`](https://cli.github.com) CLI and sign in with `gh auth login`. The GitHub skills depend on it.
+
+### Claude Code
+
+```bash
+/plugin marketplace add maximejolivet/max-coding-agents-skills
+/plugin install max@max
+```
+
+Type `/max:` to list the skills, then run `/max:explain` on a repository you want to discover.
+
+To update:
+
+```bash
+/plugin marketplace update max
+/plugin install max@max
+```
+
+### Codex
+
+Clone the repository, then link each skill into the personal folder read by [Codex](https://learn.chatgpt.com/docs/build-skills):
+
+```bash
+git clone https://github.com/maximejolivet/max-coding-agents-skills.git ~/max-coding-agents-skills
+mkdir -p ~/.agents/skills
+for skill in ~/max-coding-agents-skills/skills/*/; do ln -sfn "${skill%/}" ~/.agents/skills/; done
+```
+
+Restart Codex, then type `/skills` to list them or `$explain` to run one.
+
+To update, run `git -C ~/max-coding-agents-skills pull`, then run the `for` loop again if new skills have arrived.
+
+Max is built for Claude Code and has not yet been validated on Codex:
+
+- The git guard is not active: `git push --force` and pushes to `main` are not blocked.
+- The `max:<nom>` sub-agents are not installed: reviews run without delegation.
+
+## Feature cycle
+
+```text
+/max:switch feat/my-topic    # creates the branch from the up-to-date default branch
+/max:dev                     # reads the existing code, implements in small steps, verifies
+/max:review                  # returns a verdict ranked by severity
+/max:pull-request            # targeted commit, push, Draft PR
+/max:switch delete           # deletes the branch after the merge
+```
+
+## Example: a PHP / Symfony project
+
+Scenario: send invoices by email asynchronously in a fictional Symfony 7 billing application, `acme-billing`, hosted on GitHub. `/max:php` receives the request and picks the sub-skill; the other steps are Max's own.
+
+```text
+1. /max:switch feat/invoice-mailing         # branch from an up-to-date main
+2. /max:php plan the async invoice mailing  # files, order, risks, validation before code
+3. /max:dev                                 # implements in small steps, Symfony stack detected
+4. /max:php check the Messenger config      # transports, routing, handler, retries
+5. /max:php create the email DTO            # readonly DTO, validation, mapping from Invoice
+6. /max:php add the reminder command        # dry-run, flush in batches of 100
+7. /max:php review the migration            # send-state column, zero-downtime
+8. /max:php fix PHPStan                     # no @phpstan-ignore, no lowering of the level
+9. /max:php write the PHPUnit tests         # handler, error cases, sending failure
+10. /max:php audit the security of the diff # personal data, access to invoices
+11. /max:review                             # verdict ranked by severity, before the commit
+12. /max:commit                             # message in the repository's format
+13. /max:pull-request                       # targeted commit, push, Draft PR
+14. /max:preprod                            # go or no-go: CI, tests, migrations, variables
+```
+
+Project commands the sub-skills run, to adapt to your `composer.json`:
+
+1. `vendor/bin/phpunit`: tests, unit first, then functional.
+2. `vendor/bin/phpstan analyse`: static analysis, zero errors.
+3. `vendor/bin/php-cs-fixer fix --dry-run --diff`: PSR-12 style and Symfony rules.
+4. `bin/console doctrine:migrations:diff`: generated migration; review it before `doctrine:migrations:migrate`.
+5. `bin/console debug:container --deprecations`: deprecations to fix before a version upgrade.
+
+For a version upgrade, `/max:php prepare the upgrade to Symfony 8` produces the ordered plan without changing anything before approval.
+
+## The skills
+
+### Develop
+
+| Command            | Role                                                                                           |
+| :----------------- | :--------------------------------------------------------------------------------------------- |
+| `/max:dev`         | Develops in the detected stack, whatever it is, then hands over to review.                     |
+| `/max:symfony`     | Develops in Symfony (6.4, 7.x, 8.x).                                                           |
+| `/max:nuxt`        | Develops in Nuxt (3 and 4).                                                                    |
+| `/max:react`       | Develops in React (18 and 19).                                                                 |
+| `/max:php`         | Routes a PHP or Symfony task to the right one of the 22 sub-skills in `skills/php/`.           |
+| `/max:debug`       | Finds the root cause of a bug: reproduction, hypotheses, bisect, regression test.              |
+| `/max:maintenance` | Qualifies a corrective or evolutive request, frames the work and prepares the report.          |
+| `/max:refactor`    | Refactors or migrates in reversible batches, each one verified.                                |
+| `/max:migrate-db`  | Designs a reversible database migration, without long locks, with a rollback plan.             |
+| `/max:explain`     | Explains an unknown repository, read-only: map, flows, commands, risk areas.                   |
+| `/max:onboarding`  | Checks the commands in the documentation and writes a "working here" sheet.                    |
+| `/max:stack-add`   | Adds a stack to Max's detection. Only applies in this repository.                              |
+
+### Check
+
+| Command          | Role                                                                                                   |
+| :--------------- | :----------------------------------------------------------------------------------------------------- |
+| `/max:review`    | Reviews a change before merge and gives the exact fix for each finding.                                |
+| `/max:pr-review` | Reviews someone else's PR and prepares the review, posted with approval.                               |
+| `/max:test`      | Writes, runs and diagnoses tests, with a TDD or BDD mode on request.                                   |
+| `/max:security`  | Audits dependencies, Docker and GitHub Actions, ranked by real risk.                                   |
+| `/max:perf`      | Optimises by measuring: real bottleneck, one change at a time, measured gain.                          |
+| `/max:a11y`      | Audits and fixes accessibility against the RGAA and WCAG.                                              |
+| `/max:seo`       | Audits technical SEO (tags, rendering, robots, sitemap, structured data) and fixes on a branch.        |
+| `/max:secrets`   | Searches the tree and git history for secrets, never displaying their value.                           |
+| `/max:env`       | Compares the variables read in the code with those declared, without displaying any value.            |
+| `/max:deps`      | Updates dependencies in batches of increasing risk, one Draft PR per batch.                            |
+
+### Git and GitHub
+
+| Command             | Role                                                                                   |
+| :------------------ | :------------------------------------------------------------------------------------- |
+| `/max:switch`       | Switches, creates, deletes or cleans a branch without losing work.                     |
+| `/max:commit`       | Writes the message in the repository's convention, otherwise in semantic format.       |
+| `/max:pull-request` | Opens a Draft PR linked to the issue.                                                  |
+| `/max:rebase`       | Updates a branch with a backup, `--force-with-lease` with approval.                    |
+| `/max:issue`        | Writes or splits an issue with verifiable criteria, created with approval.             |
+| `/max:release`      | Picks the version from the commits, writes the notes, tags and publishes with approval. |
+| `/max:hotfix`       | Urgently fixes the deployed version, test first, then backport.                        |
+| `/max:changelog`    | Keeps `CHANGELOG.md` up to date since the last tagged version, without duplicates.     |
+| `/max:versioning`   | Bumps this plugin's version. Only applies in this repository.                          |
+
+### Infrastructure and workflows
+
+| Command               | Role                                                                                                                       |
+| :-------------------- | :------------------------------------------------------------------------------------------------------------------------- |
+| `/max:docker`         | Writes and reviews Dockerfile, Compose and Makefile.                                                                        |
+| `/max:kubernetes`     | Writes and debugs manifests, Kustomize and Helm, read-only on the cluster by default.                                      |
+| `/max:ci`             | Writes, speeds up and debugs GitHub Actions workflows.                                                                     |
+| `/max:agent-workflow` | Designs an agentic workflow: breakdown, orchestration, verification, guardrails.                                           |
+| `/max:preprod`        | Checks the production release (CI, tests, migrations, variables, rollback) and returns go or no-go. Deploys nothing.        |
+
+### Max tooling
+
+| Command       | Role                                                                                                         |
+| :------------ | :----------------------------------------------------------------------------------------------------------- |
+| `/max:hooks`  | Summarises the guard refusals (`refus.log`) and flags likely false positives. Read-only.                     |
+| `/max:doctor` | Checks the tools, the `gh` authentication and the hook scripts. Installs nothing.                            |
+
+## How it works
+
+### Common rules
+
+Every skill reads [`references/regles.md`](references/regles.md) before its first step.
+
+- **The repository decides.** `CLAUDE.md`, `CONTRIBUTING.md`, the git history and the CI take precedence over Max's defaults.
+- **Nothing leaks.** No client name, secret or real data in a commit, PR, issue or example.
+- **Nothing irreversible without approval.** An approval covers one action, not the next.
+
+When the repository says nothing, Max writes commits, PRs and issues in English, names branches `feat/<slug>` or `fix/<slug>`, and formats commits as `type(scope): emoji description`.
+
+### Git guard
+
+A `PreToolUse` hook refuses `git push --force`, `git push -f`, `git push --mirror` and any direct push to `main` or `master`. `--force-with-lease` stays allowed. It also refuses anything that throws away work: `git checkout -- <path>`, `git restore` without `--staged`, `git stash drop`, `git reflog expire`. Without `python3`, the hook lets everything through.
+
+Other hooks: `guard-commit.sh` refuses an AI signature and a secret in a commit, then runs `tests/check.sh` in this repository; `guard-install.sh` refuses machine-wide installs without approval; `guard-write.sh` refuses to write `.env`, `*.pem`, `*.key`; `check-written.sh` checks the file just written; `session-status.sh` and `version-reminder.sh` report at session start and stop.
+
+### Stack detection
+
+`stacks/detect.sh` reads the project without running or installing anything. The skill then loads the useful sections of `stacks/<technology>/index.md`.
+
+Symfony, Laravel, Django, Nuxt, Vue, React, Next.js, Angular, Drupal, WordPress, FastAPI, NestJS, Express, Spring Boot, as well as Python, Java and Node.js, have their own rules. Any other stack uses the defaults of its language. The procedure is in [`stacks/detect.md`](stacks/detect.md).
+
+### Sub-agents
+
+| Agent                  | Launched by                                                                                | Angle                                                          |
+| :--------------------- | :----------------------------------------------------------------------------------------- | :------------------------------------------------------------- |
+| `correctness-reviewer` | `/max:review`                                                                              | Covered request, root cause, edge cases, regressions.          |
+| `security-reviewer`    | `/max:review`                                                                              | Application flaws in the diff.                                 |
+| `standards-reviewer`   | `/max:review`                                                                              | Standards, performance, test coverage.                         |
+| `frontend-reviewer`    | `/max:review`, if the diff touches the front end                                           | Hydration, reactivity, accessibility, bundle weight, SEO.      |
+| `dependencies-auditor` | `/max:security`, `/max:deps`                                                               | Known dependency vulnerabilities.                              |
+| `docker-auditor`       | `/max:security`, if Docker is present                                                      | Images, privileges, secrets, ports.                            |
+| `actions-auditor`      | `/max:security`, if workflows exist                                                        | Pinning, permissions, triggers, injections.                    |
+| `codebase-surveyor`    | `/max:dev`, `/max:debug`, `/max:maintenance`, `/max:refactor`, `/max:perf`, `/max:explain` | Exploration of a large project.                                |
+| `docs-auditor`         | On request, in this repository                                                             | Gaps between the documentation and the code.                   |
+
+## Repository structure
+
+```text
+max-coding-agents-skills/
+├── .claude-plugin/
+│   ├── marketplace.json           # declares the "max" marketplace and the "max" plugin
+│   └── plugin.json                # plugin manifest (name, version)
+├── .github/
+│   ├── pull_request_template.md   # pull request description template
+│   └── workflows/
+│       ├── check.yml              # runs tests/check.sh on every PR
+│       └── history.yml            # opens a history issue for each merged PR
+├── agents/                        # read-only sub-agents
+│   ├── correctness-reviewer.md    # /max:review: bugs, root cause, edge cases
+│   ├── security-reviewer.md       # /max:review: application flaws in the diff
+│   ├── standards-reviewer.md      # /max:review: standards, performance, test coverage
+│   ├── frontend-reviewer.md       # /max:review: added if the diff touches the front end
+│   ├── dependencies-auditor.md    # /max:security, /max:deps: lockfiles, advisories, Dependabot
+│   ├── docker-auditor.md          # /max:security: images, privileges, secrets, ports
+│   ├── actions-auditor.md         # /max:security: GitHub Actions workflows
+│   ├── codebase-surveyor.md       # dev, debug, maintenance, refactor, perf, explain: large-project exploration
+│   └── docs-auditor.md            # on request: gaps between documentation and code
+├── commands/                      # empty for now
+├── docs/
+│   ├── AGENTS.md                  # sub-agents: when and how they run
+│   ├── architecture.md            # diagram of the three layers: skills, agents, stacks
+│   └── skill-anatomy.md           # anatomy of a skill (frontmatter, skeleton, rules)
+├── hooks/
+│   └── hooks.json                 # registers the hooks from scripts/ (git, commit, install, write, session, version)
+├── references/
+│   ├── regles.md                  # common rules, read by each skill before its first step
+│   ├── core-web-vitals-checklist.md # Core Web Vitals checklist
+│   └── rgaa-checklist.md          # RGAA checklist
+├── scripts/
+│   ├── guard-git.sh               # hook: blocks git push --force and direct pushes to main/master
+│   ├── guard-commit.sh            # hook: refuses AI signatures and secrets in a commit, runs check.sh
+│   ├── guard-install.sh           # hook: refuses machine-wide installs without approval
+│   ├── guard-write.sh             # hook: refuses to write .env, *.pem, *.key
+│   ├── check-written.sh           # PostToolUse hook: checks the file just written
+│   ├── session-status.sh          # SessionStart hook: state of the tooling
+│   ├── version-reminder.sh        # Stop hook: version-bump reminder
+│   ├── reinstall-plugin.sh        # reinstalls the plugin locally
+│   └── update-plugin.sh           # updates the plugin from the GitHub marketplace, without uninstalling it
+├── skills/
+│   ├── dev/SKILL.md               # development in the detected stack
+│   ├── symfony/SKILL.md           # Symfony development
+│   ├── php/SKILL.md               # router for the 22 PHP and Symfony sub-skills (skills/php/<name>/)
+│   ├── nuxt/SKILL.md              # Nuxt development
+│   ├── react/SKILL.md             # React development
+│   ├── debug/SKILL.md             # debugging by root cause
+│   ├── maintenance/SKILL.md       # corrective and evolutive maintenance
+│   ├── refactor/SKILL.md          # refactoring and migration in batches
+│   ├── migrate-db/SKILL.md        # safe database migrations
+│   ├── explain/SKILL.md           # understanding an unknown repository, read-only
+│   ├── review/SKILL.md            # review of a change before merge
+│   ├── pr-review/SKILL.md         # review of someone else's PR
+│   ├── test/SKILL.md              # writing, running and diagnosing tests
+│   ├── security/SKILL.md          # audit of dependencies and infrastructure
+│   ├── perf/SKILL.md              # measured optimisation, before/after
+│   ├── a11y/SKILL.md              # accessibility, RGAA / WCAG
+│   ├── switch/SKILL.md            # switching, creating and cleaning branches
+│   ├── commit/SKILL.md            # commit messages
+│   ├── pull-request/SKILL.md      # targeted commit, push, Draft PR
+│   ├── rebase/SKILL.md            # rebase and conflicts, safely
+│   ├── issue/SKILL.md             # writes or splits a GitHub issue
+│   ├── release/SKILL.md           # version, notes, tag and GitHub Release, with approval
+│   ├── hotfix/SKILL.md            # urgent fix on the production version
+│   ├── versioning/SKILL.md        # bumps and aligns the plugin version
+│   ├── docker/SKILL.md            # Dockerfile, Compose, Makefile
+│   ├── kubernetes/SKILL.md        # manifests, Kustomize, Helm
+│   ├── ci/SKILL.md                # GitHub Actions workflows
+│   ├── agent-workflow/SKILL.md    # designing an agentic workflow
+│   ├── deps/SKILL.md              # dependency updates in batches
+│   ├── changelog/SKILL.md         # CHANGELOG.md since the last tagged version
+│   ├── env/SKILL.md               # environment variables read, declared, missing
+│   ├── secrets/SKILL.md           # secret search in the tree and history
+│   ├── seo/SKILL.md               # technical SEO of a website
+│   ├── onboarding/SKILL.md        # verified commands and a "working here" sheet
+│   ├── preprod/SKILL.md           # pre-production check, without deploying
+│   ├── hooks/SKILL.md             # summarises refus.log, flags false positives
+│   ├── doctor/SKILL.md            # checks tools, gh auth and hook scripts
+│   └── stack-add/SKILL.md         # adds a stack to Max's detection
+├── stacks/                        # rules for each technology, loaded on demand
+│   ├── detect.md                  # detection procedure and defaults per language
+│   ├── detect.sh                  # detection script (read-only)
+│   ├── angular/index.md
+│   ├── django/index.md
+│   ├── drupal/index.md
+│   ├── express/index.md
+│   ├── fastapi/index.md
+│   ├── java/index.md
+│   ├── laravel/index.md
+│   ├── nestjs/index.md
+│   ├── nextjs/index.md
+│   ├── node/index.md
+│   ├── nuxt/index.md
+│   ├── python/index.md
+│   ├── react/index.md
+│   ├── spring-boot/index.md
+│   ├── symfony/index.md
+│   ├── vue/index.md
+│   └── wordpress/index.md
+├── tests/
+│   ├── check.sh                   # plugin consistency check
+│   └── scenarios.md               # manual test scenarios
+├── CLAUDE.md                      # repository instructions for Claude Code
+├── CONTRIBUTING.md                # contribution flow, files to edit and checks
+├── LICENSE
+├── README.md
+└── renovate.json                  # Renovate configuration
+```
+
+## Contributing
+
+Run `sh tests/check.sh` before each commit. The script also runs in CI on every PR.
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): contribution flow and files to edit.
+- [Skill anatomy](docs/skill-anatomy.md): format and writing rules.
+- [Sub-agents](docs/AGENTS.md): format and uses of an agent.
+- [Manual scenarios](tests/scenarios.md): to replay when a skill's behaviour changes.
+
+## Licence
+
+[MIT](LICENSE) © 2026 Maxime
+
+---
+
+# Français
+
+<div align="center">
+
+**Des skills spécialisés pour agents de code IA : développer, relire, tester, livrer et sécuriser une application, de la première ligne de code à la production.**
 
 </div>
 
@@ -92,6 +429,37 @@ Max est conçu pour Claude Code et n'a pas encore été validé sur Codex :
 /max:switch delete           # supprime la branche après le merge
 ```
 
+## Exemple : un projet PHP / Symfony
+
+Scénario : envoyer les factures par email de façon asynchrone dans une application de facturation Symfony 7 fictive, `acme-billing`, hébergée sur GitHub. `/max:php` reçoit la demande et choisit le sous-skill ; les autres étapes sont celles de Max.
+
+```text
+1. /max:switch feat/invoice-mailing         # branche depuis main à jour
+2. /max:php plan l'envoi async des factures  # fichiers, ordre, risques, validation avant le code
+3. /max:dev                                 # implémente par petits pas, stack Symfony détectée
+4. /max:php vérifie la config Messenger     # transports, routages, handler, retries
+5. /max:php crée le DTO de l'email          # DTO readonly, validation, mapping depuis Invoice
+6. /max:php ajoute la commande de relance   # dry-run, flush par lots de 100
+7. /max:php relis la migration              # colonne d'état de l'envoi, zero-downtime
+8. /max:php corrige PHPStan                 # sans @phpstan-ignore ni baisse de niveau
+9. /max:php écris les tests PHPUnit         # handler, cas d'erreur, échec d'envoi
+10. /max:php audite la sécurité du diff     # données personnelles, accès aux factures
+11. /max:review                             # verdict classé par gravité, avant le commit
+12. /max:commit                             # message au format du dépôt
+13. /max:pull-request                       # commit ciblé, push, PR en Draft
+14. /max:preprod                            # go ou no-go : CI, tests, migrations, variables
+```
+
+Commandes du projet que les sous-skills lancent, à adapter à ton `composer.json` :
+
+1. `vendor/bin/phpunit` : tests, unitaires puis fonctionnels.
+2. `vendor/bin/phpstan analyse` : analyse statique, à zéro erreur.
+3. `vendor/bin/php-cs-fixer fix --dry-run --diff` : style PSR-12 et règles Symfony.
+4. `bin/console doctrine:migrations:diff` : migration générée ; la relire avant `doctrine:migrations:migrate`.
+5. `bin/console debug:container --deprecations` : dépréciations à corriger avant une montée de version.
+
+Pour une montée de version, `/max:php prépare la montée vers Symfony 8` produit le plan ordonné, sans rien modifier avant accord.
+
 ## Les skills
 
 ### Développer
@@ -102,7 +470,7 @@ Max est conçu pour Claude Code et n'a pas encore été validé sur Codex :
 | `/max:symfony`     | Développe en Symfony (6.4, 7.x, 8.x).                                                          |
 | `/max:nuxt`        | Développe en Nuxt (3 et 4).                                                                    |
 | `/max:react`       | Développe en React (18 et 19).                                                                 |
-| `/max:php`         | Route une tâche PHP ou Symfony vers le bon des 22 sous-skills de `skills/php/`.                 |
+| `/max:php`         | Route une tâche PHP ou Symfony vers le bon des 22 sous-skills de `skills/php/`.                |
 | `/max:debug`       | Trouve la cause racine d'un bug : reproduction, hypothèses, bisect, test de non-régression.    |
 | `/max:maintenance` | Qualifie une demande corrective ou évolutive, cadre l'intervention et prépare le compte rendu. |
 | `/max:refactor`    | Refactorise ou migre par lots annulables, vérifiés un à un.                                    |
@@ -206,7 +574,7 @@ max-coding-agents-skills/
 │   ├── pull_request_template.md   # modèle de description des pull requests
 │   └── workflows/
 │       ├── check.yml              # lance tests/check.sh à chaque PR
-│       └── history.yml         # ouvre une issue d'historique à chaque PR fusionnée
+│       └── history.yml            # ouvre une issue d'historique à chaque PR fusionnée
 ├── agents/                        # sous-agents en lecture seule
 │   ├── correctness-reviewer.md    # /max:review : bugs, cause racine, cas limites
 │   ├── security-reviewer.md       # /max:review : failles applicatives dans le diff
