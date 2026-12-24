@@ -531,7 +531,7 @@ if have git && git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     grep -nE '^(<<<<<<<|>>>>>>>) |^=======$' "$f" 2>/dev/null | cut -d: -f1 | sed "s|^|$f:|" >> "$tmp/conflicts"
     # Seuls le fichier et la ligne sont relevés : la valeur d'un secret n'est jamais affichée.
     grep -nE "$secret_re" "$f" 2>/dev/null | cut -d: -f1 | sed "s|^|$f:|" >> "$tmp/secrets"
-    if have iconv; then iconv -f UTF-8 -t UTF-8 "$f" >/dev/null 2>&1 || echo "$f" >> "$tmp/utf8"; fi
+    if have python3; then python3 -c 'import sys; open(sys.argv[1],"rb").read().decode("utf-8")' "$f" 2>/dev/null || echo "$f" >> "$tmp/utf8"; fi
     case "$f" in
       *.md) [ $(($(grep -c '^[ ]*```' "$f") % 2)) -eq 0 ] || echo "$f" >> "$tmp/fences" ;;
     esac
@@ -544,7 +544,7 @@ if have git && git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   report "$tmp/conflicts" "marqueurs de conflit"
   report "$tmp/secrets"   "secrets probables"
   report "$tmp/fences"    "blocs de code non refermés"
-  if have iconv; then report "$tmp/utf8" "fichiers hors UTF-8"; else skip "iconv absent : encodage non contrôlé"; fi
+  if have python3; then report "$tmp/utf8" "fichiers hors UTF-8"; else skip "python3 absent : encodage non contrôlé"; fi
 else
   skip "git indisponible : hygiène des fichiers non contrôlée"
 fi
