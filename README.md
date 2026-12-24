@@ -32,7 +32,7 @@
 
 ## About
 
-Max is a [Claude Code](https://claude.com/claude-code) plugin for projects hosted on GitHub. It bundles 38 skills, 9 read-only sub-agents and the rules of 17 technologies.
+Max is a [Claude Code](https://claude.com/claude-code) plugin for projects hosted on GitHub. It bundles 38 skills, 9 read-only sub-agents and the rules of 17 technologies. The 38 skills include `/max:php`, which routes to 23 PHP sub-skills under `skills/php/`.
 
 - **A complete cycle.** Each step has its own skill and hands over to the next, from development to the pull request.
 - **Fits the project.** Max detects the stack and applies the repository's conventions before its own defaults.
@@ -366,7 +366,7 @@ Run `sh tests/check.sh` before each commit. The script also runs in CI on every 
 
 ## À propos
 
-Max est un plugin [Claude Code](https://claude.com/claude-code) pour les projets hébergés sur GitHub. Il réunit 38 skills, 9 sous-agents en lecture seule et les règles de 17 technos.
+Max est un plugin [Claude Code](https://claude.com/claude-code) pour les projets hébergés sur GitHub. Il réunit 38 skills, 9 sous-agents en lecture seule et les règles de 17 technos. Les 38 skills incluent `/max:php`, qui route vers 23 sous-skills PHP sous `skills/php/`.
 
 - **Un cycle complet.** Chaque étape a son skill et renvoie vers la suivante, du développement à la pull request.
 - **Adapté au projet.** Max détecte la stack et applique les conventions du dépôt avant ses propres défauts.
