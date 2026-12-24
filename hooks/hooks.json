@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/session-status.sh"
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/session-status.sh\""
           }
         ]
       }
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/guard-git.sh"
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/guard-git.sh\""
           }
         ]
       },
@@ -25,7 +25,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/guard-commit.sh"
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/guard-commit.sh\""
           }
         ]
       },
@@ -34,7 +34,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/guard-install.sh"
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/guard-install.sh\""
           }
         ]
       },
@@ -43,7 +43,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/guard-write.sh"
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/guard-write.sh\""
           }
         ]
       }
@@ -54,7 +54,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/check-written.sh"
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/check-written.sh\""
           }
         ]
       }
@@ -64,7 +64,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/version-reminder.sh"
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/version-reminder.sh\""
           }
         ]
       }

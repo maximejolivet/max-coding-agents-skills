@@ -6,19 +6,7 @@ claude --plugin-dir ~/.claude/max-coding-agents-skills   # essayer les skills en
 /reload-plugins                                 # après chaque modification
 ```
 
-Ce dépôt est le plugin Claude Code `max` : l'environnement de développement de Maxime, développeur web full-stack qui travaille seul sur les dépôts GitHub de plusieurs clients. Aucun build. Version courante : `1.0.27`.
-
-## Structure
-
-| Chemin | Rôle |
-| :-- | :-- |
-| `skills/<nom>/SKILL.md` | Un skill par dossier, appelé `/max:<nom>`. Il porte le déroulé. |
-| `agents/<nom>.md` | Sous-agents en lecture seule, appelés `max:<nom>`. Ils portent les listes de contrôle. |
-| `stacks/detect.md`, `stacks/detect.sh`, `stacks/<techno>/index.md` | Détection de la stack et savoir de chaque techno. |
-| `references/regles.md` | Règles communes, lues par chaque skill avant sa première étape. |
-| `tests/check.sh`, `tests/scenarios.md` | Contrôle de cohérence et scénarios manuels. |
-
-Manifestes : `.claude-plugin/marketplace.json` et `.claude-plugin/plugin.json`. Garde-fous : `hooks/hooks.json` et les scripts de `scripts/` (`guard-git.sh`, `guard-commit.sh`, `guard-install.sh`, `guard-write.sh`, `check-written.sh`, `session-status.sh`, `version-reminder.sh`).
+Ce dépôt est le plugin Claude Code `max` : l'environnement de développement de Maxime, développeur web full-stack qui travaille seul sur les dépôts GitHub de plusieurs clients. Aucun build. Version courante : `1.0.28`.
 
 ## Règles de conception
 
