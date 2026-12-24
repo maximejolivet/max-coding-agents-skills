@@ -344,7 +344,7 @@ else
 fi
 
 section "Hooks"
-hook_cmds=$(sed -n 's/.*"command": *"\${CLAUDE_PLUGIN_ROOT}\/\([^"]*\)".*/\1/p' hooks/hooks.json)
+hook_cmds=$(sed 's/\\"//g' hooks/hooks.json | sed -n 's/.*"command": *"\${CLAUDE_PLUGIN_ROOT}\/\([^"]*\)".*/\1/p')
 if [ -n "$hook_cmds" ]; then
   for c in $hook_cmds; do
     if [ -x "$c" ]; then ok "$c existe et est exécutable"; else ko "$c : absent ou non exécutable"; fi
